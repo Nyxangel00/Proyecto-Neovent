@@ -1,0 +1,109 @@
+﻿@model Neovent.Models.Espacio
+
+@{
+    ViewData["Title"] = "Nuevo Espacio";
+}
+
+<div class="form-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Espacios tecnológicos</span>
+            <h1>Nuevo espacio</h1>
+            <p>
+                Registra un nuevo espacio disponible para eventos, talleres, actividades gaming o trabajo colaborativo.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-card">
+
+        <div class="form-card-header">
+            <h3>Información del espacio</h3>
+            <p>Completa los datos principales del espacio que deseas registrar.</p>
+        </div>
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label asp-for="NombreEspacio" class="form-label">
+                        Nombre del espacio
+                    </label>
+                    <input asp-for="NombreEspacio"
+                           class="form-control"
+                           placeholder="Ejemplo: Sala Gaming A" />
+                    <span asp-validation-for="NombreEspacio" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="TipoEspacio" class="form-label">
+                        Tipo de espacio
+                    </label>
+                    <input asp-for="TipoEspacio"
+                           class="form-control"
+                           placeholder="Ejemplo: Gaming, Tecnología, Coworking" />
+                    <span asp-validation-for="TipoEspacio" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Capacidad" class="form-label">
+                        Capacidad
+                    </label>
+                    <input asp-for="Capacidad"
+                           class="form-control"
+                           placeholder="Cantidad máxima de personas" />
+                    <span asp-validation-for="Capacidad" class="text-danger"></span>
+                </div>
+
+                <div class="form-field status-field">
+                    <label class="form-label">
+                        Estado del espacio
+                    </label>
+
+                    <div class="switch-box">
+                        <input class="form-check-input" asp-for="Estado" />
+                        <div>
+                            <strong>Espacio activo</strong>
+                            <span>Disponible para eventos y reservas.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field full">
+                    <label asp-for="Descripcion" class="form-label">
+                        Descripción
+                    </label>
+                    <textarea asp-for="Descripcion"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Describe brevemente el uso o características del espacio"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="module-main-button">
+                    Guardar espacio
+                </button>
+
+                <a asp-action="Index" class="form-secondary-button">
+                    Volver a la lista
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,279 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var ultimasReservas = ViewBag.UltimasReservas as List<Neovent.Models.Reserva>;
+}
+
+<div class="admin-dashboard">
+
+    <section class="admin-welcome">
+
+        <div>
+            <span class="admin-label">Panel administrativo</span>
+
+            <h1>Dashboard Neovent</h1>
+
+            <p>
+                Vista general para supervisar espacios tecnológicos, eventos, reservas pendientes
+                y últimas solicitudes registradas en el sistema.
+            </p>
+        </div>
+
+        <a asp-controller="Reservas" asp-action="Index" class="admin-main-button">
+            Ver reservas
+        </a>
+
+    </section>
+
+    <section class="admin-stats">
+
+        <div class="admin-stat-card stat-blue">
+            <div class="stat-content">
+                <span>Espacios</span>
+                <h2>@ViewBag.TotalEspacios</h2>
+                <p>Espacios tecnológicos registrados</p>
+            </div>
+
+            <div class="stat-icon-box">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="admin-stat-card stat-sky">
+            <div class="stat-content">
+                <span>Eventos</span>
+                <h2>@ViewBag.TotalEventos</h2>
+                <p>Eventos y actividades programadas</p>
+            </div>
+
+            <div class="stat-icon-box">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 3H9V6H15V3H17V6H20V21H4V6H7V3ZM6 10V19H18V10H6ZM8 12H11V15H8V12ZM13 12H16V15H13V12Z" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="admin-stat-card stat-indigo">
+            <div class="stat-content">
+                <span>Reservas</span>
+                <h2>@ViewBag.TotalReservas</h2>
+                <p>Reservas registradas en el sistema</p>
+            </div>
+
+            <div class="stat-icon-box">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 2H18C19.1 2 20 2.9 20 4V22L16 20L12 22L8 20L4 22V4C4 2.9 4.9 2 6 2ZM7 7H17V9H7V7ZM7 11H17V13H7V11ZM7 15H13V17H7V15Z" />
+                </svg>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="admin-grid">
+
+        <div class="admin-panel">
+
+            <div class="admin-panel-header">
+                <div>
+                    <span>Gestión rápida</span>
+                    <h3>Accesos principales</h3>
+                </div>
+            </div>
+
+            <div class="admin-actions-list">
+
+                <a asp-controller="Espacios" asp-action="Create" class="admin-action-item">
+                    <div class="action-number">01</div>
+
+                    <div>
+                        <strong>Registrar nuevo espacio</strong>
+                        <p>Agregar salas gaming, laboratorios o áreas colaborativas.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Eventos" asp-action="Create" class="admin-action-item">
+                    <div class="action-number">02</div>
+
+                    <div>
+                        <strong>Crear nuevo evento</strong>
+                        <p>Registrar talleres, torneos, capacitaciones o actividades.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Reservas" asp-action="Index" class="admin-action-item">
+                    <div class="action-number">03</div>
+
+                    <div>
+                        <strong>Revisar reservas</strong>
+                        <p>Confirmar, cancelar o finalizar solicitudes realizadas por los usuarios.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="admin-panel admin-info-panel">
+
+            <div class="admin-panel-header">
+                <div>
+                    <span>Estado de reservas</span>
+                    <h3>Seguimiento actual</h3>
+                </div>
+            </div>
+
+            <div class="admin-info-list">
+
+                <div class="info-row">
+                    <div class="status-dot pending"></div>
+                    <div>
+                        <strong>Reservas pendientes: @ViewBag.ReservasPendientes</strong>
+                        <p>Solicitudes que todavía necesitan revisión del administrador.</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="status-dot active"></div>
+                    <div>
+                        <strong>Reservas confirmadas: @ViewBag.ReservasConfirmadas</strong>
+                        <p>Reservas aprobadas que ya ocupan un espacio en el horario indicado.</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-dot"></div>
+                    <div>
+                        <strong>Control administrativo</strong>
+                        <p>Desde el módulo de reservas se puede cambiar el estado de cada solicitud.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-header">
+            <div>
+                <span>Últimas solicitudes</span>
+                <h3>Reservas recientes</h3>
+            </div>
+        </div>
+
+        @if (ultimasReservas != null && ultimasReservas.Any())
+        {
+            <div class="table-responsive">
+                <table class="spaces-table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Espacio</th>
+                            <th>Fecha reserva</th>
+                            <th>Horario</th>
+                            <th>Estado</th>
+                            <th>Creación</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var reserva in ultimasReservas)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="space-name-cell">
+                                        <div class="space-type-icon reservation-icon">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
+                                            </svg>
+                                        </div>
+
+                                        <div>
+                                            <strong>@reserva.Usuario?.NombreCompleto</strong>
+                                            <span>Usuario registrado</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="type-badge">
+                                        @reserva.Espacio?.NombreEspacio
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @reserva.FechaReserva.ToShortDateString()
+                                </td>
+
+                                <td>
+                                    <div class="capacity-cell">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
+                                        </svg>
+                                        <span>@reserva.HoraInicio - @reserva.HoraFin</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @if (reserva.IdEstadoReserva == 1)
+                                    {
+                                        <span class="status-pill pending">
+                                            <span></span>
+                                            Pendiente
+                                        </span>
+                                    }
+                                    else if (reserva.IdEstadoReserva == 2)
+                                    {
+                                        <span class="status-pill active">
+                                            <span></span>
+                                            Confirmada
+                                        </span>
+                                    }
+                                    else if (reserva.IdEstadoReserva == 3)
+                                    {
+                                        <span class="status-pill inactive">
+                                            <span></span>
+                                            Cancelada
+                                        </span>
+                                    }
+                                    else if (reserva.IdEstadoReserva == 4)
+                                    {
+                                        <span class="status-pill neutral">
+                                            <span></span>
+                                            Finalizada
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-pill neutral">
+                                            <span></span>
+                                            Sin definir
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @reserva.FechaCreacion.ToShortDateString()
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-reservations-box">
+                <h3>No hay reservas recientes</h3>
+                <p>
+                    Cuando los usuarios realicen solicitudes, las últimas reservas aparecerán en esta sección.
+                </p>
+            </div>
+        }
+
+    </section>
+
+</div>

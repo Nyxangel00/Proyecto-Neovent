@@ -1,0 +1,95 @@
+﻿@model Neovent.Models.Reserva
+
+@{
+    ViewData["Title"] = "Eliminar Reserva";
+
+    var estadoTexto = Model.IdEstadoReserva == 1 ? "Pendiente" :
+                      Model.IdEstadoReserva == 2 ? "Confirmada" :
+                      Model.IdEstadoReserva == 3 ? "Cancelada" :
+                      Model.IdEstadoReserva == 4 ? "Finalizada" : "Sin definir";
+}
+
+<div class="delete-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Reservas</span>
+            <h1>Eliminar reserva</h1>
+            <p>
+                Revisa la información de la reserva antes de confirmar su eliminación del sistema.
+            </p>
+        </div>
+    </section>
+
+    <section class="delete-card">
+
+        <div class="delete-warning">
+
+            <div class="delete-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 21H23L12 2L1 21ZM13 18H11V16H13V18ZM13 14H11V10H13V14Z" />
+                </svg>
+            </div>
+
+            <div>
+                <span>Confirmación requerida</span>
+                <h2>¿Deseas eliminar esta reserva?</h2>
+                <p>
+                    Esta acción quitará la reserva seleccionada del sistema. Antes de continuar,
+                    verifica que realmente deseas eliminarla.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="delete-info">
+
+            <div class="delete-item">
+                <span>Usuario</span>
+                <strong>@Model.Usuario?.NombreCompleto</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Espacio reservado</span>
+                <strong>@Model.Espacio?.NombreEspacio</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Fecha de la reserva</span>
+                <strong>@Model.FechaReserva.ToShortDateString()</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Horario</span>
+                <strong>@Model.HoraInicio - @Model.HoraFin</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Estado</span>
+                <strong>@estadoTexto</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Fecha de creación</span>
+                <strong>@Model.FechaCreacion.ToShortDateString()</strong>
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" class="delete-actions">
+
+            <input type="hidden" asp-for="IdReserva" />
+
+            <button type="submit" class="delete-main-button">
+                Sí, eliminar reserva
+            </button>
+
+            <a asp-action="Index" class="form-secondary-button">
+                Cancelar
+            </a>
+
+        </form>
+
+    </section>
+
+</div>

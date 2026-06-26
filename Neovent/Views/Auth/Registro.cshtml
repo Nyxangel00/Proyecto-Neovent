@@ -1,0 +1,72 @@
+﻿@model Neovent.ViewModels.RegistroViewModel
+
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Registrarse";
+}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <span>Nuevo usuario</span>
+            <h1>Crear cuenta</h1>
+            <p>
+                Regístrate para consultar espacios, eventos y solicitar reservas en Neovent.
+            </p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="auth-alert">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-action="Registro" method="post">
+
+            <div class="auth-field">
+                <label asp-for="NombreCompleto">Nombre completo</label>
+                <input asp-for="NombreCompleto" placeholder="Ingrese su nombre completo" />
+                <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="Correo">Correo electrónico</label>
+                <input asp-for="Correo" placeholder="ejemplo@correo.com" />
+                <span asp-validation-for="Correo" class="text-danger"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="Contrasena">Contraseña</label>
+                <input asp-for="Contrasena" placeholder="Ingrese una contraseña" />
+                <span asp-validation-for="Contrasena" class="text-danger"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="ConfirmarContrasena">Confirmar contraseña</label>
+                <input asp-for="ConfirmarContrasena" placeholder="Repita la contraseña" />
+                <span asp-validation-for="ConfirmarContrasena" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="auth-main-button">
+                Crear cuenta
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <span>¿Ya tienes cuenta?</span>
+            <a asp-controller="Auth" asp-action="Login">Iniciar sesión</a>
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

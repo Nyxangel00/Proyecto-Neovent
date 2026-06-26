@@ -1,0 +1,376 @@
+﻿@model IEnumerable<Neovent.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Mis Reservas";
+
+    var reservasPendientes = Model.Where(r => r.IdEstadoReserva == 1).ToList();
+    var reservasConfirmadas = Model.Where(r => r.IdEstadoReserva == 2).ToList();
+    var historialReservas = Model.Where(r => r.IdEstadoReserva == 3 || r.IdEstadoReserva == 4).ToList();
+}
+
+@if (TempData["MensajeMisReservas"] != null)
+{
+    <div class="home-success-message">
+        <strong>Información de reserva</strong>
+        <span>@TempData["MensajeMisReservas"]</span>
+    </div>
+}
+
+<div class="spaces-page">
+
+    <section class="spaces-header">
+        <div>
+            <span class="module-label">Panel del cliente</span>
+            <h1>Mis reservas</h1>
+            <p>
+                Consulta tus solicitudes de reserva, revisa su estado actual y administra tu historial
+                de actividades dentro de Neovent.
+            </p>
+        </div>
+    </section>
+
+    @if (!Model.Any())
+    {
+        <section class="spaces-card">
+            <div class="empty-reservations-box">
+                <h3>No tienes reservas registradas</h3>
+                <p>
+                    Aún no has enviado ninguna solicitud. Puedes crear una nueva reserva seleccionando
+                    el espacio, la fecha y el horario que necesitas.
+                </p>
+
+                <a asp-controller="Reservas" asp-action="Create" class="module-main-button">
+                    Solicitar reserva
+                </a>
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="client-resume-grid">
+
+            <div class="client-resume-card pending">
+                <span>Pendientes</span>
+                <h2>@reservasPendientes.Count</h2>
+                <p>Solicitudes en espera de revisión.</p>
+            </div>
+
+            <div class="client-resume-card confirmed">
+                <span>Confirmadas</span>
+                <h2>@reservasConfirmadas.Count</h2>
+                <p>Reservas aprobadas por administración.</p>
+            </div>
+
+            <div class="client-resume-card history">
+                <span>Historial</span>
+                <h2>@historialReservas.Count</h2>
+                <p>Reservas canceladas o finalizadas.</p>
+            </div>
+
+        </section>
+
+        <section class="spaces-card">
+
+            <div class="spaces-toolbar">
+                <div class="toolbar-title">
+                    <h3>Reservas pendientes</h3>
+                    <p>Solicitudes que aún están esperando respuesta del administrador.</p>
+                </div>
+            </div>
+
+            @if (reservasPendientes.Any())
+            {
+                <div class="client-reservation-cards">
+                    @foreach (var item in reservasPendientes)
+                    {
+                        <div class="client-reservation-card">
+                            <div class="client-reservation-top">
+                                <div class="space-name-cell">
+                                    <div class="space-type-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <strong>@item.Espacio?.NombreEspacio</strong>
+                                        <span>Espacio solicitado</span>
+                                    </div>
+                                </div>
+
+                                <span class="status-pill pending">
+                                    <span></span>
+                                    Pendiente
+                                </span>
+                            </div>
+
+                            <div class="client-reservation-info">
+                                <div>
+                                    <span>Fecha</span>
+                                    <strong>@item.FechaReserva.ToShortDateString()</strong>
+                                </div>
+
+                                <div>
+                                    <span>Horario</span>
+                                    <strong>@item.HoraInicio - @item.HoraFin</strong>
+                                </div>
+
+                                <div>
+                                    <span>Solicitud</span>
+                                    <strong>@item.FechaCreacion.ToShortDateString()</strong>
+                                </div>
+                            </div>
+
+                            <div class="client-reservation-footer">
+                                <p>
+                                    Esta solicitud todavía no ha sido confirmada. Puedes cancelarla si ya no necesitas el espacio.
+                                </p>
+
+                                <form asp-controller="Reservas"
+                                      asp-action="CancelarMiReserva"
+                                      asp-route-id="@item.IdReserva"
+                                      method="post"
+                                      onsubmit="return confirm('¿Seguro que deseas cancelar esta reserva?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="cancel-reservation-button">
+                                        Cancelar reserva
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-reservations-box small-empty">
+                    <h3>No tienes reservas pendientes</h3>
+                    <p>Tus solicitudes pendientes aparecerán en esta sección.</p>
+                </div>
+            }
+
+        </section>
+
+        <section class="spaces-card">
+
+            <div class="spaces-toolbar">
+                <div class="toolbar-title">
+                    <h3>Reservas confirmadas</h3>
+                    <p>Reservas aprobadas y listas para utilizarse según la fecha y horario indicado.</p>
+                </div>
+            </div>
+
+            @if (reservasConfirmadas.Any())
+            {
+                <div class="client-reservation-cards">
+                    @foreach (var item in reservasConfirmadas)
+                    {
+                        <div class="client-reservation-card confirmed-card">
+                            <div class="client-reservation-top">
+                                <div class="space-name-cell">
+                                    <div class="space-type-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <strong>@item.Espacio?.NombreEspacio</strong>
+                                        <span>Espacio confirmado</span>
+                                    </div>
+                                </div>
+
+                                <span class="status-pill active">
+                                    <span></span>
+                                    Confirmada
+                                </span>
+                            </div>
+
+                            <div class="client-reservation-info">
+                                <div>
+                                    <span>Fecha</span>
+                                    <strong>@item.FechaReserva.ToShortDateString()</strong>
+                                </div>
+
+                                <div>
+                                    <span>Horario</span>
+                                    <strong>@item.HoraInicio - @item.HoraFin</strong>
+                                </div>
+
+                                <div>
+                                    <span>Solicitud</span>
+                                    <strong>@item.FechaCreacion.ToShortDateString()</strong>
+                                </div>
+                            </div>
+
+                            <div class="client-reservation-footer">
+                                <p>
+                                    Esta reserva fue confirmada por administración. Si ya no puedes asistir, puedes cancelarla.
+                                </p>
+
+                                <form asp-controller="Reservas"
+                                      asp-action="CancelarMiReserva"
+                                      asp-route-id="@item.IdReserva"
+                                      method="post"
+                                      onsubmit="return confirm('¿Seguro que deseas cancelar esta reserva?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit" class="cancel-reservation-button">
+                                        Cancelar reserva
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-reservations-box small-empty">
+                    <h3>No tienes reservas confirmadas</h3>
+                    <p>Cuando una solicitud sea aprobada, aparecerá en esta sección.</p>
+                </div>
+            }
+
+        </section>
+
+        <section class="spaces-card">
+
+            <div class="spaces-toolbar">
+                <div class="toolbar-title">
+                    <h3>Historial de reservas</h3>
+                    <p>Reservas canceladas o finalizadas que puedes eliminar de tu vista personal.</p>
+                </div>
+
+                <div class="reservation-header-actions">
+                    <a asp-controller="Reservas" asp-action="Create" class="module-main-button">
+                        Nueva reserva
+                    </a>
+
+                    @if (historialReservas.Any())
+                    {
+                        <form asp-controller="Reservas"
+                              asp-action="LimpiarHistorial"
+                              method="post"
+                              onsubmit="return confirm('¿Seguro que deseas limpiar tu historial de reservas canceladas y finalizadas?');">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="clear-history-button">
+                                Limpiar historial
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            @if (historialReservas.Any())
+            {
+                <div class="table-responsive">
+                    <table class="spaces-table">
+                        <thead>
+                            <tr>
+                                <th>Espacio</th>
+                                <th>Fecha</th>
+                                <th>Horario</th>
+                                <th>Estado</th>
+                                <th>Fecha de solicitud</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in historialReservas)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="space-name-cell">
+                                            <div class="space-type-icon">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
+                                                </svg>
+                                            </div>
+
+                                            <div>
+                                                <strong>@item.Espacio?.NombreEspacio</strong>
+                                                <span>Espacio reservado</span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="type-badge">
+                                            @item.FechaReserva.ToShortDateString()
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="capacity-cell">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
+                                            </svg>
+                                            <span>@item.HoraInicio - @item.HoraFin</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        @if (item.IdEstadoReserva == 3)
+                                        {
+                                            <span class="status-pill inactive">
+                                                <span></span>
+                                                Cancelada
+                                            </span>
+                                        }
+                                        else if (item.IdEstadoReserva == 4)
+                                        {
+                                            <span class="status-pill neutral">
+                                                <span></span>
+                                                Finalizada
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <span class="type-badge">
+                                            @item.FechaCreacion.ToShortDateString()
+                                        </span>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <form asp-controller="Reservas"
+                                              asp-action="OcultarMiReserva"
+                                              asp-route-id="@item.IdReserva"
+                                              method="post"
+                                              onsubmit="return confirm('¿Seguro que deseas eliminar esta reserva de tu historial?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit" class="hide-reservation-button" title="Eliminar del historial">
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM8 9H16V19H8V9ZM15.5 4L14.5 3H9.5L8.5 4H5V6H19V4H15.5Z" />
+                                                </svg>
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-reservations-box small-empty">
+                    <h3>No hay reservas en el historial</h3>
+                    <p>Las reservas canceladas o finalizadas aparecerán aquí.</p>
+                </div>
+            }
+
+        </section>
+    }
+
+</div>

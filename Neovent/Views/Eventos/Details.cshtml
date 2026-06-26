@@ -1,0 +1,125 @@
+﻿@model Neovent.Models.Evento
+
+@{
+    ViewData["Title"] = "Detalles del Evento";
+
+    var estadoTexto = Model.IdEstadoEvento == 1 ? "Programado" :
+                      Model.IdEstadoEvento == 2 ? "Activo" :
+                      Model.IdEstadoEvento == 3 ? "Finalizado" :
+                      Model.IdEstadoEvento == 4 ? "Cancelado" : "Sin definir";
+}
+
+<div class="details-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Eventos tecnológicos</span>
+            <h1>Detalles del evento</h1>
+            <p>
+                Consulta la información completa del evento seleccionado dentro del sistema Neovent.
+            </p>
+        </div>
+    </section>
+
+    <section class="details-card">
+
+        <div class="details-main">
+
+            <div class="details-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 3H9V6H15V3H17V6H20V21H4V6H7V3ZM6 10V19H18V10H6ZM8 12H11V15H8V12ZM13 12H16V15H13V12Z" />
+                </svg>
+            </div>
+
+            <div>
+                <span class="details-label">Evento registrado</span>
+                <h2>@Model.NombreEvento</h2>
+
+                @if (Model.IdEstadoEvento == 1)
+                {
+                    <span class="status-pill active">
+                        <span></span>
+                        Programado
+                    </span>
+                }
+                else if (Model.IdEstadoEvento == 2)
+                {
+                    <span class="status-pill active">
+                        <span></span>
+                        Activo
+                    </span>
+                }
+                else if (Model.IdEstadoEvento == 3)
+                {
+                    <span class="status-pill neutral">
+                        <span></span>
+                        Finalizado
+                    </span>
+                }
+                else if (Model.IdEstadoEvento == 4)
+                {
+                    <span class="status-pill inactive">
+                        <span></span>
+                        Cancelado
+                    </span>
+                }
+                else
+                {
+                    <span class="status-pill neutral">
+                        <span></span>
+                        Sin definir
+                    </span>
+                }
+            </div>
+
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Fecha del evento</span>
+                <strong>@Model.Fecha.ToShortDateString()</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Horario</span>
+                <strong>@Model.HoraInicio - @Model.HoraFin</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Cupo máximo</span>
+                <strong>@Model.CupoMaximo personas</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Espacio asignado</span>
+                <strong>@Model.Espacio?.NombreEspacio</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Estado</span>
+                <strong>@estadoTexto</strong>
+            </div>
+
+            <div class="detail-item full">
+                <span>Descripción</span>
+                <p>@Model.Descripcion</p>
+            </div>
+
+        </div>
+
+        <div class="details-actions">
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdEvento"
+               class="module-main-button">
+                Editar evento
+            </a>
+
+            <a asp-action="Index" class="form-secondary-button">
+                Volver a la lista
+            </a>
+        </div>
+
+    </section>
+
+</div>

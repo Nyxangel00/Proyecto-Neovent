@@ -1,0 +1,232 @@
+﻿@using Microsoft.AspNetCore.Http
+@model IEnumerable<Neovent.Models.Espacio>
+
+@{
+    ViewData["Title"] = "Espacios";
+
+    var idRol = Context.Session.GetInt32("IdRol");
+    var esAdmin = idRol == 1 || idRol == 2;
+}
+
+<div class="spaces-page">
+
+    <section class="spaces-header">
+        <div>
+            <span class="module-label">Administración</span>
+            <h1>Espacios tecnológicos</h1>
+            <p>
+                Consulta salas gaming, espacios tecnológicos, áreas colaborativas y zonas para talleres.
+            </p>
+        </div>
+
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="module-main-button">
+                Nuevo espacio
+            </a>
+        }
+    </section>
+
+    <section class="spaces-card">
+
+        <div class="spaces-toolbar">
+
+            <div class="toolbar-title">
+                <h3>Lista de espacios</h3>
+                <p>Espacios registrados actualmente en Neovent.</p>
+            </div>
+
+            <div class="toolbar-filters">
+
+                <div class="search-box">
+                    <input type="text" id="buscarEspacio" placeholder="Buscar espacio..." />
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 4A6 6 0 1 1 10 16A6 6 0 0 1 10 4ZM10 2A8 8 0 1 0 10 18A8 8 0 0 0 10 2ZM15.5 16.9L20.3 21.7L21.7 20.3L16.9 15.5L15.5 16.9Z" />
+                    </svg>
+                </div>
+
+                <select id="filtroTipo" class="filter-select">
+                    <option value="">Todos los tipos</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="tecnología">Tecnología</option>
+                    <option value="trabajo colaborativo">Trabajo colaborativo</option>
+                </select>
+
+                <select id="filtroEstado" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="spaces-table" id="tablaEspacios">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Capacidad</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var estadoTexto = item.Estado ? "activo" : "inactivo";
+
+                        <tr data-nombre="@item.NombreEspacio.ToLower()"
+                            data-tipo="@item.TipoEspacio.ToLower()"
+                            data-estado="@estadoTexto">
+
+                            <td>
+                                <div class="space-name-cell">
+
+                                    <div class="space-type-icon">
+                                        @if (item.TipoEspacio.ToLower().Contains("gaming"))
+                                        {
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M7 9H5V11H7V13H9V11H11V9H9V7H7V9ZM16.5 10.5A1.5 1.5 0 1 0 16.5 7.5A1.5 1.5 0 0 0 16.5 10.5ZM19.5 14.5A1.5 1.5 0 1 0 19.5 11.5A1.5 1.5 0 0 0 19.5 14.5ZM6.2 5H17.8C20.1 5 22 6.9 22 9.2V14.8C22 17.1 20.1 19 17.8 19C16.4 19 15.1 18.3 14.3 17.2L13.5 16H10.5L9.7 17.2C8.9 18.3 7.6 19 6.2 19C3.9 19 2 17.1 2 14.8V9.2C2 6.9 3.9 5 6.2 5Z" />
+                                            </svg>
+                                        }
+                                        else if (item.TipoEspacio.ToLower().Contains("tecnología"))
+                                        {
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M4 5H20V15H4V5ZM6 7V13H18V7H6ZM8 18H16V20H8V18ZM10 15H14V18H10V15Z" />
+                                            </svg>
+                                        }
+                                        else
+                                        {
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M16 11C17.66 11 19 9.66 19 8C19 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 11 9.66 11 8C11 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z" />
+                                            </svg>
+                                        }
+                                    </div>
+
+                                    <div>
+                                        <strong>@item.NombreEspacio</strong>
+                                        <span>Espacio registrado</span>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="type-badge">
+                                    @item.TipoEspacio
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="capacity-cell">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
+                                    </svg>
+                                    <span>@item.Capacidad personas</span>
+                                </div>
+                            </td>
+
+                            <td class="description-cell">
+                                @item.Descripcion
+                            </td>
+
+                            <td>
+                                @if (item.Estado)
+                                {
+                                    <span class="status-pill active">
+                                        <span></span>
+                                        Activo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-pill inactive">
+                                        <span></span>
+                                        Inactivo
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="icon-actions">
+
+                                    @if (esAdmin)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdEspacio"
+                                           class="icon-action edit"
+                                           title="Editar">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M4 17.25V21H7.75L18.81 9.94L15.06 6.19L4 17.25ZM20.71 8.04C21.1 7.65 21.1 7.02 20.71 6.63L18.37 4.29C17.98 3.9 17.35 3.9 16.96 4.29L15.13 6.12L18.88 9.87L20.71 8.04Z" />
+                                            </svg>
+                                        </a>
+                                    }
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdEspacio"
+                                       class="icon-action details"
+                                       title="Ver detalles">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z" />
+                                        </svg>
+                                    </a>
+
+                                    @if (esAdmin)
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdEspacio"
+                                           class="icon-action delete"
+                                           title="Eliminar">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM8 9H16V19H8V9ZM15.5 4L14.5 3H9.5L8.5 4H5V6H19V4H15.5Z" />
+                                            </svg>
+                                        </a>
+                                    }
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        const buscarEspacio = document.getElementById("buscarEspacio");
+        const filtroTipo = document.getElementById("filtroTipo");
+        const filtroEstado = document.getElementById("filtroEstado");
+        const filas = document.querySelectorAll("#tablaEspacios tbody tr");
+
+        function filtrarEspacios() {
+            const texto = buscarEspacio.value.toLowerCase();
+            const tipo = filtroTipo.value.toLowerCase();
+            const estado = filtroEstado.value.toLowerCase();
+
+            filas.forEach(fila => {
+                const nombreFila = fila.dataset.nombre;
+                const tipoFila = fila.dataset.tipo;
+                const estadoFila = fila.dataset.estado;
+
+                const coincideNombre = nombreFila.includes(texto);
+                const coincideTipo = tipo === "" || tipoFila === tipo;
+                const coincideEstado = estado === "" || estadoFila === estado;
+
+                fila.style.display = coincideNombre && coincideTipo && coincideEstado ? "" : "none";
+            });
+        }
+
+        buscarEspacio.addEventListener("input", filtrarEspacios);
+        filtroTipo.addEventListener("change", filtrarEspacios);
+        filtroEstado.addEventListener("change", filtrarEspacios);
+    </script>
+}

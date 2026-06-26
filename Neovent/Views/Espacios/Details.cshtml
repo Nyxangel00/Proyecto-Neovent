@@ -1,0 +1,99 @@
+﻿@model Neovent.Models.Espacio
+
+@{
+    ViewData["Title"] = "Detalles del Espacio";
+}
+
+<div class="details-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Espacios tecnológicos</span>
+            <h1>Detalles del espacio</h1>
+            <p>
+                Consulta la información completa del espacio seleccionado dentro del sistema Neovent.
+            </p>
+        </div>
+    </section>
+
+    <section class="details-card">
+
+        <div class="details-main">
+
+            <div class="details-icon">
+                @if (Model.TipoEspacio.ToLower().Contains("gaming"))
+                {
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 9H5V11H7V13H9V11H11V9H9V7H7V9ZM16.5 10.5A1.5 1.5 0 1 0 16.5 7.5A1.5 1.5 0 0 0 16.5 10.5ZM19.5 14.5A1.5 1.5 0 1 0 19.5 11.5A1.5 1.5 0 0 0 19.5 14.5ZM6.2 5H17.8C20.1 5 22 6.9 22 9.2V14.8C22 17.1 20.1 19 17.8 19C16.4 19 15.1 18.3 14.3 17.2L13.5 16H10.5L9.7 17.2C8.9 18.3 7.6 19 6.2 19C3.9 19 2 17.1 2 14.8V9.2C2 6.9 3.9 5 6.2 5Z" />
+                    </svg>
+                }
+                else if (Model.TipoEspacio.ToLower().Contains("tecnología"))
+                {
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 5H20V15H4V5ZM6 7V13H18V7H6ZM8 18H16V20H8V18ZM10 15H14V18H10V15Z" />
+                    </svg>
+                }
+                else
+                {
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 11C17.66 11 19 9.66 19 8C19 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 11 9.66 11 8C11 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z" />
+                    </svg>
+                }
+            </div>
+
+            <div>
+                <span class="details-label">Espacio registrado</span>
+                <h2>@Model.NombreEspacio</h2>
+
+                @if (Model.Estado)
+                {
+                    <span class="status-pill active">
+                        <span></span>
+                        Activo
+                    </span>
+                }
+                else
+                {
+                    <span class="status-pill inactive">
+                        <span></span>
+                        Inactivo
+                    </span>
+                }
+            </div>
+
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Tipo de espacio</span>
+                <strong>@Model.TipoEspacio</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Capacidad</span>
+                <strong>@Model.Capacidad personas</strong>
+            </div>
+
+            <div class="detail-item full">
+                <span>Descripción</span>
+                <p>@Model.Descripcion</p>
+            </div>
+
+        </div>
+
+        <div class="details-actions">
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdEspacio"
+               class="module-main-button">
+                Editar espacio
+            </a>
+
+            <a asp-action="Index" class="form-secondary-button">
+                Volver a la lista
+            </a>
+        </div>
+
+    </section>
+
+</div>

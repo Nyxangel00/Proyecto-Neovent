@@ -1,0 +1,259 @@
+﻿@using Microsoft.AspNetCore.Http
+@model IEnumerable<Neovent.Models.Evento>
+
+@{
+    ViewData["Title"] = "Eventos";
+
+    var idRol = Context.Session.GetInt32("IdRol");
+    var esAdmin = idRol == 1 || idRol == 2;
+}
+
+<div class="events-page">
+
+    <section class="spaces-header">
+        <div>
+            <span class="module-label">Eventos</span>
+            <h1>Eventos tecnológicos</h1>
+            <p>
+                Consulta talleres, torneos gaming, capacitaciones y actividades tecnológicas registradas en Neovent.
+            </p>
+        </div>
+
+        @if (esAdmin)
+        {
+            <a asp-action="Create" class="module-main-button">
+                Nuevo evento
+            </a>
+        }
+    </section>
+
+    <section class="spaces-card">
+
+        <div class="spaces-toolbar">
+
+            <div class="toolbar-title">
+                <h3>Lista de eventos</h3>
+                <p>Eventos registrados actualmente en Neovent.</p>
+            </div>
+
+            <div class="toolbar-filters">
+
+                <div class="search-box">
+                    <input type="text" id="buscarEvento" placeholder="Buscar evento..." />
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 4A6 6 0 1 1 10 16A6 6 0 0 1 10 4ZM10 2A8 8 0 1 0 10 18A8 8 0 0 0 10 2ZM15.5 16.9L20.3 21.7L21.7 20.3L16.9 15.5L15.5 16.9Z" />
+                    </svg>
+                </div>
+
+                <select id="filtroEspacioEvento" class="filter-select">
+                    <option value="">Todos los espacios</option>
+                    @foreach (var espacio in Model.Select(e => e.Espacio?.NombreEspacio).Distinct())
+                    {
+                        if (!string.IsNullOrEmpty(espacio))
+                        {
+                            <option value="@espacio.ToLower()">@espacio</option>
+                        }
+                    }
+                </select>
+
+                <select id="filtroEstadoEvento" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="1">Programado</option>
+                    <option value="2">Activo</option>
+                    <option value="3">Finalizado</option>
+                    <option value="4">Cancelado</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+            <table class="spaces-table" id="tablaEventos">
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Fecha</th>
+                        <th>Horario</th>
+                        <th>Cupo</th>
+                        <th>Espacio</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var estadoTexto = item.IdEstadoEvento == 1 ? "Programado" :
+                        item.IdEstadoEvento == 2 ? "Activo" :
+                        item.IdEstadoEvento == 3 ? "Finalizado" :
+                        item.IdEstadoEvento == 4 ? "Cancelado" : "Sin definir";
+
+                        <tr data-nombre="@item.NombreEvento.ToLower()"
+                            data-espacio="@(item.Espacio?.NombreEspacio?.ToLower())"
+                            data-estado="@item.IdEstadoEvento">
+
+                            <td>
+                                <div class="space-name-cell">
+
+                                    <div class="space-type-icon event-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M7 3H9V6H15V3H17V6H20V21H4V6H7V3ZM6 10V19H18V10H6ZM8 12H11V15H8V12ZM13 12H16V15H13V12Z" />
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <strong>@item.NombreEvento</strong>
+                                        <span>@item.Descripcion</span>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="type-badge">
+                                    @item.Fecha.ToShortDateString()
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="capacity-cell">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
+                                    </svg>
+                                    <span>@item.HoraInicio - @item.HoraFin</span>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="capacity-cell">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
+                                    </svg>
+                                    <span>@item.CupoMaximo personas</span>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="type-badge">
+                                    @item.Espacio?.NombreEspacio
+                                </span>
+                            </td>
+
+                            <td>
+                                @if (item.IdEstadoEvento == 1)
+                                {
+                                    <span class="status-pill active">
+                                        <span></span>
+                                        Programado
+                                    </span>
+                                }
+                                else if (item.IdEstadoEvento == 2)
+                                {
+                                    <span class="status-pill active">
+                                        <span></span>
+                                        Activo
+                                    </span>
+                                }
+                                else if (item.IdEstadoEvento == 3)
+                                {
+                                    <span class="status-pill neutral">
+                                        <span></span>
+                                        Finalizado
+                                    </span>
+                                }
+                                else if (item.IdEstadoEvento == 4)
+                                {
+                                    <span class="status-pill inactive">
+                                        <span></span>
+                                        Cancelado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-pill neutral">
+                                        <span></span>
+                                        Sin definir
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="icon-actions">
+
+                                    @if (esAdmin)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdEvento"
+                                           class="icon-action edit"
+                                           title="Editar">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M4 17.25V21H7.75L18.81 9.94L15.06 6.19L4 17.25ZM20.71 8.04C21.1 7.65 21.1 7.02 20.71 6.63L18.37 4.29C17.98 3.9 17.35 3.9 16.96 4.29L15.13 6.12L18.88 9.87L20.71 8.04Z" />
+                                            </svg>
+                                        </a>
+                                    }
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdEvento"
+                                       class="icon-action details"
+                                       title="Ver detalles">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z" />
+                                        </svg>
+                                    </a>
+
+                                    @if (esAdmin)
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdEvento"
+                                           class="icon-action delete"
+                                           title="Eliminar">
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM8 9H16V19H8V9ZM15.5 4L14.5 3H9.5L8.5 4H5V6H19V4H15.5Z" />
+                                            </svg>
+                                        </a>
+                                    }
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        const buscarEvento = document.getElementById("buscarEvento");
+        const filtroEspacioEvento = document.getElementById("filtroEspacioEvento");
+        const filtroEstadoEvento = document.getElementById("filtroEstadoEvento");
+        const filasEventos = document.querySelectorAll("#tablaEventos tbody tr");
+
+        function filtrarEventos() {
+            const texto = buscarEvento.value.toLowerCase();
+            const espacio = filtroEspacioEvento.value.toLowerCase();
+            const estado = filtroEstadoEvento.value.toLowerCase();
+
+            filasEventos.forEach(fila => {
+                const nombreFila = fila.dataset.nombre;
+                const espacioFila = fila.dataset.espacio;
+                const estadoFila = fila.dataset.estado;
+
+                const coincideNombre = nombreFila.includes(texto);
+                const coincideEspacio = espacio === "" || espacioFila === espacio;
+                const coincideEstado = estado === "" || estadoFila === estado;
+
+                fila.style.display = coincideNombre && coincideEspacio && coincideEstado ? "" : "none";
+            });
+        }
+
+        buscarEvento.addEventListener("input", filtrarEventos);
+        filtroEspacioEvento.addEventListener("change", filtrarEventos);
+        filtroEstadoEvento.addEventListener("change", filtrarEventos);
+    </script>
+}

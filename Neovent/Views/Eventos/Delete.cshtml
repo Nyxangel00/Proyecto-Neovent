@@ -1,0 +1,100 @@
+﻿@model Neovent.Models.Evento
+
+@{
+    ViewData["Title"] = "Eliminar Evento";
+
+    var estadoTexto = Model.IdEstadoEvento == 1 ? "Programado" :
+                      Model.IdEstadoEvento == 2 ? "Activo" :
+                      Model.IdEstadoEvento == 3 ? "Finalizado" :
+                      Model.IdEstadoEvento == 4 ? "Cancelado" : "Sin definir";
+}
+
+<div class="delete-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Eventos tecnológicos</span>
+            <h1>Eliminar evento</h1>
+            <p>
+                Revisa la información del evento antes de confirmar su eliminación del sistema.
+            </p>
+        </div>
+    </section>
+
+    <section class="delete-card">
+
+        <div class="delete-warning">
+
+            <div class="delete-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 21H23L12 2L1 21ZM13 18H11V16H13V18ZM13 14H11V10H13V14Z" />
+                </svg>
+            </div>
+
+            <div>
+                <span>Confirmación requerida</span>
+                <h2>¿Deseas eliminar este evento?</h2>
+                <p>
+                    Esta acción quitará el evento seleccionado del sistema. Antes de continuar,
+                    verifica que realmente deseas eliminarlo.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="delete-info">
+
+            <div class="delete-item">
+                <span>Nombre del evento</span>
+                <strong>@Model.NombreEvento</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Fecha</span>
+                <strong>@Model.Fecha.ToShortDateString()</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Horario</span>
+                <strong>@Model.HoraInicio - @Model.HoraFin</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Cupo máximo</span>
+                <strong>@Model.CupoMaximo personas</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Espacio asignado</span>
+                <strong>@Model.Espacio?.NombreEspacio</strong>
+            </div>
+
+            <div class="delete-item">
+                <span>Estado</span>
+                <strong>@estadoTexto</strong>
+            </div>
+
+            <div class="delete-item full">
+                <span>Descripción</span>
+                <p>@Model.Descripcion</p>
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" class="delete-actions">
+
+            <input type="hidden" asp-for="IdEvento" />
+
+            <button type="submit" class="delete-main-button">
+                Sí, eliminar evento
+            </button>
+
+            <a asp-action="Index" class="form-secondary-button">
+                Cancelar
+            </a>
+
+        </form>
+
+    </section>
+
+</div>

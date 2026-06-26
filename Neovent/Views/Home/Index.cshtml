@@ -1,0 +1,178 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Inicio";
+}
+
+@if (TempData["MensajeReserva"] != null)
+{
+    <div class="home-success-message">
+        <strong>Solicitud enviada</strong>
+        <span>@TempData["MensajeReserva"]</span>
+    </div>
+}
+
+<section class="clean-home-hero">
+
+    <div class="clean-hero-content">
+
+        <span class="clean-label">Neovent · Hub tecnológico en San Carlos</span>
+
+        <h1>
+            Reserva espacios tecnológicos para tus actividades y eventos.
+        </h1>
+
+        <p>
+            Consulta espacios disponibles, revisa eventos programados y solicita reservas desde
+            una plataforma sencilla, ordenada y pensada para actividades tecnológicas.
+        </p>
+
+        <div class="clean-hero-actions">
+            <a asp-controller="Espacios" asp-action="Index" class="clean-btn clean-btn-main">
+                Ver espacios
+            </a>
+
+            <a asp-controller="Reservas" asp-action="Create" class="clean-btn clean-btn-outline">
+                Solicitar reserva
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="clean-summary-section">
+
+    <div class="clean-summary-card">
+        <span>01</span>
+        <h3>Espacios</h3>
+        <p>
+            Salas y áreas preparadas para reuniones, talleres, capacitaciones y trabajo colaborativo.
+        </p>
+    </div>
+
+    <div class="clean-summary-card">
+        <span>02</span>
+        <h3>Eventos</h3>
+        <p>
+            Actividades programadas como charlas, torneos, cursos y experiencias digitales.
+        </p>
+    </div>
+
+    <div class="clean-summary-card">
+        <span>03</span>
+        <h3>Reservas</h3>
+        <p>
+            Solicita un espacio indicando fecha, horario y tipo de actividad.
+        </p>
+    </div>
+
+</section>
+
+<section class="home-flow-section">
+
+    <div class="home-about-center">
+
+        <span>Sobre Neovent</span>
+
+        <h2>
+            Un sistema para organizar espacios, eventos y reservas tecnológicas.
+        </h2>
+
+        <p>
+            Neovent facilita la gestión de espacios tecnológicos desde una sola plataforma.
+            Los usuarios pueden consultar información, solicitar reservas y dar seguimiento
+            a sus actividades de forma ordenada.
+        </p>
+
+        <div class="home-tags">
+            <span>Capacitaciones</span>
+            <span>Reuniones</span>
+            <span>Talleres</span>
+            <span>Torneos gaming</span>
+        </div>
+
+    </div>
+
+    <div class="home-flow-row">
+
+        <div class="home-flow-card home-process-card">
+
+            <span>Cómo funciona</span>
+
+            <h2>
+                Reserva en pocos pasos.
+            </h2>
+
+            <div class="home-process-list">
+
+                <div class="home-process-item">
+                    <strong>Consulta</strong>
+                    <p>
+                        Revisa los espacios y eventos disponibles antes de realizar una solicitud.
+                    </p>
+                </div>
+
+                <div class="home-process-item">
+                    <strong>Reserva</strong>
+                    <p>
+                        Selecciona el espacio, la fecha y el horario que necesitas.
+                    </p>
+                </div>
+
+                <div class="home-process-item">
+                    <strong>Seguimiento</strong>
+                    <p>
+                        Consulta el estado de tus solicitudes desde la sección Mis reservas.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="home-flow-card home-location-card">
+
+            <span>Ubicación</span>
+
+            <h2>
+                Neovent Hub Tecnológico
+            </h2>
+
+            <p>
+                Sede principal ubicada en Ciudad Quesada, San Carlos, Alajuela.
+                Un espacio de referencia para actividades educativas, empresariales,
+                recreativas y colaborativas.
+            </p>
+
+            <div class="home-location-details">
+                <strong>Ciudad Quesada</strong>
+                <small>San Carlos · Alajuela · Costa Rica</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="clean-final-section">
+
+    <div>
+        <span>Consulta rápida</span>
+
+        <h2>
+            ¿Necesitas información antes de reservar?
+        </h2>
+
+        <p>
+            Escríbenos por WhatsApp para consultar disponibilidad, precios, horarios y requisitos
+            para confirmar una reserva en Neovent.
+        </p>
+    </div>
+
+    <a href="https://wa.me/50670881588?text=Hola,%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20en%20Neovent.%0A%0AEstoy%20interesado(a)%20en%20reservar%20un%20espacio%20tecnol%C3%B3gico%20para%20una%20actividad.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20disponibilidad,%20precios,%20horarios%20y%20requisitos%20para%20confirmar%20la%20reserva."
+       target="_blank">
+        Consultar por WhatsApp
+    </a>
+
+</section>

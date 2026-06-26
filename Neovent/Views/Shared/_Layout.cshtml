@@ -1,0 +1,159 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    var nombreUsuario = Context.Session.GetString("NombreUsuario") ?? "Usuario";
+    var nombreRol = Context.Session.GetString("NombreRol") ?? "Perfil del sistema";
+    var idRol = Context.Session.GetInt32("IdRol");
+
+    var esAdmin = idRol == 1 || idRol == 2;
+    var esCliente = idRol == 3;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Neovent</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Neovent.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="side-panel">
+
+            <div class="brand-area">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 64 64">
+                        <defs>
+                            <linearGradient id="neoGradient" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#8b5cf6" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="6" y="6" width="52" height="52" rx="18" fill="url(#neoGradient)" />
+                        <path d="M20 43V21L44 43V21" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="44" cy="21" r="4" fill="white" />
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h2>Neovent</h2>
+                    <span>Gestión tecnológica</span>
+                </div>
+            </div>
+
+            <div class="profile-card profile-card-compact">
+                <div class="profile-avatar profile-avatar-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h4>@nombreUsuario</h4>
+                    <p>@nombreRol</p>
+                </div>
+            </div>
+
+            <nav class="side-menu">
+
+                <a asp-controller="Home" asp-action="Index" class="side-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 11L12 4L21 11V21H15V15H9V21H3V11Z" />
+                    </svg>
+                    <span>Inicio</span>
+                </a>
+
+                @if (esAdmin)
+                {
+                    <a asp-controller="Dashboard" asp-action="Index" class="side-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 13H10V21H4V13ZM14 3H20V21H14V3ZM4 3H10V10H4V3Z" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                }
+
+                <a asp-controller="Espacios" asp-action="Index" class="side-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
+                    </svg>
+                    <span>Espacios</span>
+                </a>
+
+                <a asp-controller="Eventos" asp-action="Index" class="side-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 3H9V6H15V3H17V6H20V21H4V6H7V3ZM6 10V19H18V10H6ZM8 12H11V15H8V12ZM13 12H16V15H13V12Z" />
+                    </svg>
+                    <span>Eventos</span>
+                </a>
+
+                @if (esAdmin)
+                {
+                    <a asp-controller="Reservas" asp-action="Index" class="side-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 2H18C19.1 2 20 2.9 20 4V22L16 20L12 22L8 20L4 22V4C4 2.9 4.9 2 6 2ZM7 7H17V9H7V7ZM7 11H17V13H7V11ZM7 15H13V17H7V15Z" />
+                        </svg>
+                        <span>Reservas</span>
+                    </a>
+                }
+
+                @if (esCliente)
+                {
+                    <a asp-controller="Reservas" asp-action="MisReservas" class="side-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 2H17C18.1 2 19 2.9 19 4V21L12 18L5 21V4C5 2.9 5.9 2 7 2ZM8 7H16V9H8V7ZM8 11H16V13H8V11Z" />
+                        </svg>
+                        <span>Mis reservas</span>
+                    </a>
+                }
+
+            </nav>
+
+            <div class="side-bottom-area">
+
+                <a asp-controller="Auth" asp-action="Logout" class="side-link logout-link">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 17V15H4V9H10V7L15 12L10 17ZM12 3H20C21.1 3 22 3.9 22 5V19C22 20.1 21.1 21 20 21H12V19H20V5H12V3Z" />
+                    </svg>
+                    <span>Cerrar sesión</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <main class="main-panel">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <a href="https://wa.me/50670881588?text=Hola,%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20en%20Neovent.%0A%0AEstoy%20interesado(a)%20en%20reservar%20un%20espacio%20tecnol%C3%B3gico%20para%20una%20actividad.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20disponibilidad,%20precios,%20horarios%20y%20requisitos%20para%20confirmar%20la%20reserva."
+       class="whatsapp-float"
+       target="_blank"
+       title="Cotizar por WhatsApp">
+        <svg viewBox="0 0 32 32">
+            <path d="M16.01 3C8.83 3 3 8.72 3 15.76C3 18.05 3.62 20.28 4.81 22.22L3.6 29L10.58 27.22C12.25 28.07 14.12 28.52 16.01 28.52C23.18 28.52 29 22.8 29 15.76C29 8.72 23.18 3 16.01 3ZM16.01 26.33C14.31 26.33 12.65 25.89 11.19 25.07L10.81 24.86L6.66 25.92L7.37 21.88L7.12 21.48C5.87 19.78 5.22 17.81 5.22 15.76C5.22 9.93 10.06 5.19 16.01 5.19C21.95 5.19 26.78 9.93 26.78 15.76C26.78 21.59 21.95 26.33 16.01 26.33Z" />
+            <path d="M21.84 18.74C21.52 18.58 19.95 17.82 19.65 17.72C19.35 17.61 19.13 17.56 18.91 17.88C18.69 18.2 18.06 18.9 17.87 19.11C17.68 19.32 17.49 19.35 17.17 19.19C16.85 19.03 15.82 18.7 14.59 17.62C13.64 16.77 12.99 15.73 12.8 15.41C12.61 15.09 12.78 14.92 12.94 14.77C13.08 14.63 13.26 14.39 13.42 14.2C13.58 14.01 13.63 13.88 13.74 13.67C13.85 13.46 13.79 13.27 13.71 13.11C13.63 12.95 12.97 11.39 12.7 10.76C12.43 10.13 12.16 10.22 11.96 10.21H11.33C11.11 10.21 10.75 10.29 10.45 10.61C10.15 10.93 9.3 11.7 9.3 13.27C9.3 14.84 10.47 16.36 10.63 16.57C10.79 16.78 12.94 20.05 16.23 21.42C17.01 21.75 17.62 21.95 18.1 22.1C18.89 22.35 19.61 22.31 20.18 22.23C20.81 22.14 22.16 21.43 22.43 20.66C22.7 19.89 22.7 19.23 22.62 19.09C22.54 18.95 22.16 18.9 21.84 18.74Z" />
+        </svg>
+    </a>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

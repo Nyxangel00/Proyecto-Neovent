@@ -1,0 +1,123 @@
+﻿@model Neovent.Models.Reserva
+
+@{
+    ViewData["Title"] = "Editar Reserva";
+}
+
+<div class="form-page">
+
+    <section class="form-header">
+        <div>
+            <span class="module-label">Reservas</span>
+            <h1>Editar reserva</h1>
+            <p>
+                Actualiza los datos de la reserva seleccionada, como usuario, espacio,
+                fecha, horario o estado de la solicitud.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-card">
+
+        <div class="form-card-header">
+            <h3>Información de la reserva</h3>
+            <p>Modifica los datos necesarios y guarda los cambios.</p>
+        </div>
+
+        <form asp-action="Edit">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="IdReserva" />
+            <input type="hidden" asp-for="FechaCreacion" />
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label asp-for="IdUsuario" class="form-label">
+                        Usuario
+                    </label>
+                    <select asp-for="IdUsuario"
+                            class="form-control"
+                            asp-items="ViewBag.IdUsuario">
+                    </select>
+                    <span asp-validation-for="IdUsuario" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="IdEspacio" class="form-label">
+                        Espacio reservado
+                    </label>
+                    <select asp-for="IdEspacio"
+                            class="form-control"
+                            asp-items="ViewBag.IdEspacio">
+                    </select>
+                    <span asp-validation-for="IdEspacio" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="FechaReserva" class="form-label">
+                        Fecha de la reserva
+                    </label>
+                    <input asp-for="FechaReserva"
+                           class="form-control"
+                           type="date" />
+                    <span asp-validation-for="FechaReserva" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="IdEstadoReserva" class="form-label">
+                        Estado de la reserva
+                    </label>
+                    <select asp-for="IdEstadoReserva" class="form-control">
+                        <option value="1">Pendiente</option>
+                        <option value="2">Confirmada</option>
+                        <option value="3">Cancelada</option>
+                        <option value="4">Finalizada</option>
+                    </select>
+                    <span asp-validation-for="IdEstadoReserva" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="HoraInicio" class="form-label">
+                        Hora de inicio
+                    </label>
+                    <input asp-for="HoraInicio"
+                           class="form-control"
+                           type="time" />
+                    <span asp-validation-for="HoraInicio" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="HoraFin" class="form-label">
+                        Hora de finalización
+                    </label>
+                    <input asp-for="HoraFin"
+                           class="form-control"
+                           type="time" />
+                    <span asp-validation-for="HoraFin" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="module-main-button">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="form-secondary-button">
+                    Volver a la lista
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
