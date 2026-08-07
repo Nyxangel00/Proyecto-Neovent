@@ -9,12 +9,14 @@
                       Model.IdEstadoEvento == 4 ? "Cancelado" : "Sin definir";
 }
 
+@* Muestra la información completa del evento seleccionado. *@
 <div class="details-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Eventos tecnológicos</span>
             <h1>Detalles del evento</h1>
+
             <p>
                 Consulta la información completa del evento seleccionado dentro del sistema Neovent.
             </p>
@@ -115,7 +117,8 @@
                 Editar evento
             </a>
 
-            <a asp-action="Index" class="form-secondary-button">
+            <a asp-action="Index"
+               class="form-secondary-button">
                 Volver a la lista
             </a>
         </div>

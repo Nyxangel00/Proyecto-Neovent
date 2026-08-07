@@ -4,12 +4,14 @@
     ViewData["Title"] = "Eliminar Espacio";
 }
 
+@* Confirmación antes de eliminar un espacio del sistema. *@
 <div class="delete-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Espacios tecnológicos</span>
             <h1>Eliminar espacio</h1>
+
             <p>
                 Revisa la información del espacio antes de confirmar su eliminación del sistema.
             </p>
@@ -19,7 +21,6 @@
     <section class="delete-card">
 
         <div class="delete-warning">
-
             <div class="delete-icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M1 21H23L12 2L1 21ZM13 18H11V16H13V18ZM13 14H11V10H13V14Z" />
@@ -29,12 +30,12 @@
             <div>
                 <span>Confirmación requerida</span>
                 <h2>¿Deseas eliminar este espacio?</h2>
+
                 <p>
-                    Esta acción quitará el espacio seleccionado del sistema. Antes de continuar,
-                    verifica que realmente deseas eliminarlo.
+                    Esta acción quitará el espacio seleccionado del sistema.
+                    Antes de continuar, verifica que realmente deseas eliminarlo.
                 </p>
             </div>
-
         </div>
 
         <div class="delete-info">
@@ -75,7 +76,6 @@
         </div>
 
         <form asp-action="Delete" class="delete-actions">
-
             <input type="hidden" asp-for="IdEspacio" />
 
             <button type="submit" class="delete-main-button">
@@ -85,7 +85,6 @@
             <a asp-action="Index" class="form-secondary-button">
                 Cancelar
             </a>
-
         </form>
 
     </section>

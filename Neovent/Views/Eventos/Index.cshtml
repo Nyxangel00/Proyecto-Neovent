@@ -8,20 +8,24 @@
     var esAdmin = idRol == 1 || idRol == 2;
 }
 
+@* Lista de eventos y opciones disponibles según el rol del usuario. *@
 <div class="events-page">
 
     <section class="spaces-header">
         <div>
             <span class="module-label">Eventos</span>
             <h1>Eventos tecnológicos</h1>
+
             <p>
-                Consulta talleres, torneos gaming, capacitaciones y actividades tecnológicas registradas en Neovent.
+                Consulta talleres, torneos gaming, capacitaciones
+                y actividades tecnológicas registradas en Neovent.
             </p>
         </div>
 
         @if (esAdmin)
         {
-            <a asp-action="Create" class="module-main-button">
+            <a asp-action="Create"
+               class="module-main-button">
                 Nuevo evento
             </a>
         }
@@ -29,6 +33,7 @@
 
     <section class="spaces-card">
 
+        @* Herramientas para buscar y filtrar eventos. *@
         <div class="spaces-toolbar">
 
             <div class="toolbar-title">
@@ -39,24 +44,34 @@
             <div class="toolbar-filters">
 
                 <div class="search-box">
-                    <input type="text" id="buscarEvento" placeholder="Buscar evento..." />
+                    <input type="text"
+                           id="buscarEvento"
+                           placeholder="Buscar evento..." />
+
                     <svg viewBox="0 0 24 24">
                         <path d="M10 4A6 6 0 1 1 10 16A6 6 0 0 1 10 4ZM10 2A8 8 0 1 0 10 18A8 8 0 0 0 10 2ZM15.5 16.9L20.3 21.7L21.7 20.3L16.9 15.5L15.5 16.9Z" />
                     </svg>
                 </div>
 
-                <select id="filtroEspacioEvento" class="filter-select">
+                <select id="filtroEspacioEvento"
+                        class="filter-select">
                     <option value="">Todos los espacios</option>
-                    @foreach (var espacio in Model.Select(e => e.Espacio?.NombreEspacio).Distinct())
+
+                    @foreach (var espacio in Model
+                                        .Select(e => e.Espacio?.NombreEspacio)
+                                        .Distinct())
                     {
                         if (!string.IsNullOrEmpty(espacio))
                         {
-                            <option value="@espacio.ToLower()">@espacio</option>
+                            <option value="@espacio.ToLower()">
+                                @espacio
+                            </option>
                         }
                     }
                 </select>
 
-                <select id="filtroEstadoEvento" class="filter-select">
+                <select id="filtroEstadoEvento"
+                        class="filter-select">
                     <option value="">Todos los estados</option>
                     <option value="1">Programado</option>
                     <option value="2">Activo</option>
@@ -65,11 +80,14 @@
                 </select>
 
             </div>
-
         </div>
 
+        @* Tabla principal de eventos registrados. *@
         <div class="table-responsive">
-            <table class="spaces-table" id="tablaEventos">
+
+            <table class="spaces-table"
+                   id="tablaEventos">
+
                 <thead>
                     <tr>
                         <th>Evento</th>
@@ -85,11 +103,6 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        var estadoTexto = item.IdEstadoEvento == 1 ? "Programado" :
-                        item.IdEstadoEvento == 2 ? "Activo" :
-                        item.IdEstadoEvento == 3 ? "Finalizado" :
-                        item.IdEstadoEvento == 4 ? "Cancelado" : "Sin definir";
-
                         <tr data-nombre="@item.NombreEvento.ToLower()"
                             data-espacio="@(item.Espacio?.NombreEspacio?.ToLower())"
                             data-estado="@item.IdEstadoEvento">
@@ -122,7 +135,10 @@
                                     <svg viewBox="0 0 24 24">
                                         <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
                                     </svg>
-                                    <span>@item.HoraInicio - @item.HoraFin</span>
+
+                                    <span>
+                                        @item.HoraInicio - @item.HoraFin
+                                    </span>
                                 </div>
                             </td>
 
@@ -131,7 +147,10 @@
                                     <svg viewBox="0 0 24 24">
                                         <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" />
                                     </svg>
-                                    <span>@item.CupoMaximo personas</span>
+
+                                    <span>
+                                        @item.CupoMaximo personas
+                                    </span>
                                 </div>
                             </td>
 
@@ -217,9 +236,11 @@
 
                                 </div>
                             </td>
+
                         </tr>
                     }
                 </tbody>
+
             </table>
         </div>
 
@@ -232,8 +253,12 @@
         const buscarEvento = document.getElementById("buscarEvento");
         const filtroEspacioEvento = document.getElementById("filtroEspacioEvento");
         const filtroEstadoEvento = document.getElementById("filtroEstadoEvento");
-        const filasEventos = document.querySelectorAll("#tablaEventos tbody tr");
 
+        const filasEventos = document.querySelectorAll(
+            "#tablaEventos tbody tr"
+        );
+
+        // Filtra los eventos por nombre, espacio y estado.
         function filtrarEventos() {
             const texto = buscarEvento.value.toLowerCase();
             const espacio = filtroEspacioEvento.value.toLowerCase();
@@ -245,10 +270,21 @@
                 const estadoFila = fila.dataset.estado;
 
                 const coincideNombre = nombreFila.includes(texto);
-                const coincideEspacio = espacio === "" || espacioFila === espacio;
-                const coincideEstado = estado === "" || estadoFila === estado;
 
-                fila.style.display = coincideNombre && coincideEspacio && coincideEstado ? "" : "none";
+                const coincideEspacio =
+                    espacio === "" ||
+                    espacioFila === espacio;
+
+                const coincideEstado =
+                    estado === "" ||
+                    estadoFila === estado;
+
+                fila.style.display =
+                    coincideNombre &&
+                    coincideEspacio &&
+                    coincideEstado
+                        ? ""
+                        : "none";
             });
         }
 

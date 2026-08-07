@@ -1,11 +1,9 @@
 /* =========================================================
-   NEOVENT - SITE.CSS FINAL LIMPIO
-   Estilo: claro, tecnológico, azul profesional
+   Neovent - Estilos generales del sistema
 ========================================================= */
 
-
 /* =========================================================
-   1. VARIABLES Y BASE
+   1. Variables y estilos base
 ========================================================= */
 
 :root {
@@ -79,9 +77,8 @@ svg {
     padding-left: 18px;
 }
 
-
 /* =========================================================
-   2. LAYOUT PÚBLICO
+   2. Navegación y layout público
 ========================================================= */
 
 .public-body {
@@ -249,9 +246,8 @@ svg {
         border-color: #ffb703;
     }
 
-
 /* =========================================================
-   3. USUARIO PÚBLICO
+   3. Información del usuario en la vista pública
 ========================================================= */
 
 .public-user-box.user-chip-modern {
@@ -314,9 +310,8 @@ svg {
         font-weight: 850;
     }
 
-
 /* =========================================================
-   4. DRAWER PÚBLICO
+   4. Menú desplegable público
 ========================================================= */
 
 .menu-overlay {
@@ -345,14 +340,16 @@ body.menu-open {
     right: -410px;
     width: min(390px, 92vw);
     height: 100vh;
-    background: radial-gradient(circle at 100% 0%, rgba(255, 183, 3, 0.13), transparent 26%), radial-gradient(circle at 0% 100%, rgba(20, 184, 166, 0.13), transparent 28%), #ffffff;
+    background: radial-gradient( circle at 85% 8%, rgba(56, 189, 248, 0.22), transparent 28% ), radial-gradient( circle at 8% 88%, rgba(0, 87, 217, 0.13), transparent 32% ), linear-gradient( 160deg, #ffffff 0%, #f3f8ff 42%, #eaf4ff 72%, #dfefff 100% );
     z-index: 999;
     padding: 26px;
+    border-left: 1px solid rgba(0, 87, 217, 0.14);
     border-radius: 28px 0 0 28px;
     box-shadow: -22px 0 50px rgba(15, 23, 42, 0.22);
     transition: right 0.28s ease;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
     .public-drawer.active {
@@ -489,9 +486,8 @@ body.menu-open {
         margin-top: 8px;
     }
 
-
 /* =========================================================
-   5. WHATSAPP
+   5. Acceso rápido a WhatsApp
 ========================================================= */
 
 .public-whatsapp,
@@ -525,7 +521,7 @@ body.menu-open {
     }
 
 /* =========================================================
-   6. HOME PÚBLICO LIMPIO
+   6. Página principal
 ========================================================= */
 
 .clean-home-hero {
@@ -537,29 +533,24 @@ body.menu-open {
     text-align: center;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 76% 32%, rgba(125, 211, 252, 0.34), transparent 28%), radial-gradient(circle at 88% 72%, rgba(56, 189, 248, 0.28), transparent 30%), linear-gradient(135deg, #051f49 0%, #0754c9 56%, #38bdf8 100%);
+    background-image: url("/images/neovent-hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
     .clean-home-hero::before {
         content: "";
         position: absolute;
         inset: 0;
-        background-image: linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
-        background-size: 48px 48px;
-        opacity: 0.22;
+        background: linear-gradient( 90deg, rgba(5, 31, 73, 0.88) 0%, rgba(5, 70, 160, 0.76) 48%, rgba(0, 87, 217, 0.58) 100% );
+        z-index: 1;
     }
 
+
+
     .clean-home-hero::after {
-        content: "";
-        position: absolute;
-        width: 420px;
-        height: 420px;
-        border-radius: 50%;
-        right: 10%;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255,255,255,0.10);
-        box-shadow: 210px 70px 0 rgba(255,255,255,0.08), -720px 80px 0 rgba(255,255,255,0.055);
+        display: none;
     }
 
 .clean-hero-content {
@@ -643,9 +634,6 @@ body.menu-open {
         color: #ffffff;
     }
 
-
-/* Tarjetas principales: Espacios, Eventos, Reservas */
-
 .clean-summary-section {
     padding: 38px 8% 46px;
     background: var(--soft-bg);
@@ -655,31 +643,49 @@ body.menu-open {
     border-bottom: 1px solid #e5eaf3;
 }
 
+/* Tarjetas principales de Espacios, Eventos y Reservas */
+
 .clean-summary-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
+    position: relative;
+    min-height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 20px;
     padding: 22px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
     transition: all 0.22s ease;
 }
 
     .clean-summary-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
     }
+
+    /* Tarjeta de Espacios */
 
     .clean-summary-card:nth-child(1) {
         border-top: 5px solid var(--blue);
+        background-image: linear-gradient( rgba(5, 31, 73, 0.72), rgba(5, 31, 73, 0.82) ), url("/images/home-espacios.png");
     }
+
+    /* Tarjeta de Eventos */
 
     .clean-summary-card:nth-child(2) {
         border-top: 5px solid #14b8a6;
+        background-image: linear-gradient( rgba(5, 31, 73, 0.70), rgba(5, 31, 73, 0.82) ), url("/images/home-eventos.png");
     }
+
+    /* Tarjeta de Reservas */
 
     .clean-summary-card:nth-child(3) {
         border-top: 5px solid #ffb703;
+        background-image: linear-gradient( rgba(5, 31, 73, 0.70), rgba(5, 31, 73, 0.82) ), url("/images/home-reservas.png");
     }
+
+    /* Indicadores numéricos de las tarjetas */
 
     .clean-summary-card span {
         display: inline-flex;
@@ -688,30 +694,35 @@ body.menu-open {
         align-items: center;
         justify-content: center;
         border-radius: 13px;
-        background: var(--blue-soft);
+        background: rgba(255, 255, 255, 0.92);
         color: var(--blue);
         font-size: 12px;
         font-weight: 900;
         margin-bottom: 14px;
+        backdrop-filter: blur(4px);
     }
+
+    /* Títulos de las tarjetas */
 
     .clean-summary-card h3 {
         margin: 0 0 8px;
-        color: var(--dark);
+        color: #ffffff;
         font-size: 19px;
         font-weight: 900;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
+
+    /* Texto descriptivo de las tarjetas */
 
     .clean-summary-card p {
         margin: 0;
-        color: var(--muted);
+        color: rgba(255, 255, 255, 0.92);
         font-size: 13.5px;
         line-height: 1.55;
+        text-shadow: 0 2px 7px rgba(0, 0, 0, 0.25);
     }
 
-
-/* Flujo visual tipo flecha hacia abajo */
-
+/* Sección informativa de la página principal */
 .home-flow-section {
     padding: 58px 8% 60px;
     background: linear-gradient(180deg, #ffffff 0%, #ffffff 52%, var(--soft-bg) 100%);
@@ -726,19 +737,23 @@ body.menu-open {
         width: 2px;
         height: calc(100% - 170px);
         transform: translateX(-50%);
-        background: linear-gradient(to bottom, rgba(0, 87, 217, 0.16), rgba(20, 184, 166, 0.10), transparent);
+        background: linear-gradient( to bottom, rgba(0, 87, 217, 0.16), rgba(20, 184, 166, 0.10), transparent );
         z-index: 0;
     }
 
+/* Presentación general de Neovent */
 .home-about-center {
     width: min(820px, 100%);
     margin: 0 auto 42px;
-    background: radial-gradient(circle at 12% 18%, rgba(0, 87, 217, 0.08), transparent 28%), linear-gradient(135deg, #ffffff, #f8fbff);
-    border: 1px solid var(--border);
+    background-image: linear-gradient( rgba(255, 255, 255, 0.28), rgba(248, 251, 255, 0.22) ), url("/images/home-sobre-neovent.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(0, 87, 217, 0.16);
     border-radius: 26px;
     padding: 34px 38px;
     text-align: center;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
     position: relative;
     z-index: 2;
 }
@@ -804,7 +819,6 @@ body.menu-open {
     z-index: 2;
 }
 
-    /* Esto deja aire al centro para que se sienta como dirección hacia abajo */
     .home-flow-row::before {
         content: "";
         position: absolute;
@@ -828,57 +842,121 @@ body.menu-open {
     background: #ffffff;
 }
 
+/* Información visual de la ubicación */
 .home-location-card {
-    background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 30%), var(--soft-bg);
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    background-image: linear-gradient( 90deg, rgba(3, 20, 53, 0.96) 0%, rgba(4, 35, 82, 0.88) 42%, rgba(4, 49, 110, 0.50) 68%, rgba(3, 45, 105, 0.18) 100% ), url("/images/home-ubicacion.png");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
+    .home-location-card > span {
+        position: relative;
+        z-index: 2;
+        color: #5eead4;
+    }
+
+    .home-location-card h2 {
+        position: relative;
+        z-index: 2;
+        max-width: 330px;
+        color: #ffffff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    .home-location-card > p {
+        position: relative;
+        z-index: 2;
+        max-width: 365px;
+        color: rgba(255, 255, 255, 0.88);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+/* Pasos del proceso de reserva */
 .home-process-list {
     margin-top: 22px;
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 15px;
 }
 
 .home-process-item {
-    background: var(--soft-bg);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 18px;
+    min-height: 130px;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(15, 75, 145, 0.18);
+    border-radius: 18px;
+    padding: 22px 20px 22px 24px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-    .home-process-item::before {
+    .home-process-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .home-process-item::after {
         content: "";
         position: absolute;
-        left: 0;
-        top: 0;
-        width: 6px;
-        height: 100%;
-        background: var(--blue);
+        inset: 0;
+        background: linear-gradient( 90deg, rgba(3, 20, 53, 0.94) 0%, rgba(4, 35, 82, 0.87) 48%, rgba(4, 48, 105, 0.60) 100% );
+        z-index: 0;
     }
 
-    .home-process-item:nth-child(2)::before {
-        background: #14b8a6;
+    .home-process-item:nth-child(1) {
+        background-image: url("/images/home-paso-consulta.png");
+        border-left: 6px solid var(--blue);
     }
 
-    .home-process-item:nth-child(3)::before {
-        background: #ffb703;
+    .home-process-item:nth-child(2) {
+        background-image: url("/images/home-paso-reserva.png");
+        border-left: 6px solid #14b8a6;
+    }
+
+    .home-process-item:nth-child(3) {
+        background-image: url("/images/home-paso-seguimiento.png");
+        border-left: 6px solid #ffb703;
+    }
+
+
+
+    .home-process-item::before {
+        display: none;
     }
 
     .home-process-item strong {
         display: block;
-        color: var(--dark);
-        font-size: 16px;
+        position: relative;
+        z-index: 2;
+        color: #ffffff;
+        font-size: 17px;
         font-weight: 900;
-        margin-bottom: 5px;
+        margin-bottom: 7px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .home-process-item p {
+        position: relative;
+        z-index: 2;
+        max-width: 92%;
         margin: 0;
-        color: var(--muted);
+        color: rgba(255, 255, 255, 0.88);
         font-size: 13.5px;
-        line-height: 1.5;
+        line-height: 1.55;
+        text-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
     }
 
 .home-location-details {
@@ -904,13 +982,16 @@ body.menu-open {
         font-weight: 850;
     }
 
-
-/* Cierre */
-
+/* Bloque final de consulta rápida */
 .clean-final-section {
     padding: 52px 8%;
-    background: radial-gradient(circle at 15% 30%, rgba(255, 183, 3, 0.14), transparent 28%), radial-gradient(circle at 90% 40%, rgba(20, 184, 166, 0.14), transparent 30%), var(--soft-bg);
-    border-top: 1px solid #e5eaf3;
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient( 90deg, rgba(3, 20, 53, 0.90) 0%, rgba(4, 39, 92, 0.74) 50%, rgba(3, 28, 68, 0.82) 100% ), url("/images/home-consulta-rapida.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-top: 1px solid rgba(56, 189, 248, 0.28);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -921,6 +1002,19 @@ body.menu-open {
         max-width: 720px;
     }
 
+        .clean-final-section > div > span {
+            color: #5eead4;
+        }
+
+    .clean-final-section h2 {
+        color: #ffffff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .clean-final-section p {
+        color: rgba(255, 255, 255, 0.88);
+    }
+
     .clean-final-section a {
         background: #ffb703;
         color: var(--dark);
@@ -929,7 +1023,7 @@ body.menu-open {
         font-size: 14px;
         font-weight: 850;
         white-space: nowrap;
-        box-shadow: 0 12px 24px rgba(255, 183, 3, 0.24);
+        box-shadow: 0 12px 24px rgba(255, 183, 3, 0.30);
         transition: all 0.22s ease;
     }
 
@@ -940,7 +1034,7 @@ body.menu-open {
         }
 
 /* =========================================================
-   7. LOGIN Y REGISTRO
+   7. Inicio de sesión y registro
 ========================================================= */
 
 .auth-page {
@@ -949,7 +1043,10 @@ body.menu-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 15% 20%, rgba(96, 165, 250, 0.20), transparent 30%), radial-gradient(circle at 85% 80%, rgba(125, 211, 252, 0.24), transparent 30%), var(--soft-bg);
+    background-image: linear-gradient( rgba(255, 255, 255, 0.18), rgba(234, 243, 255, 0.18) ), url("/images/fondo-general-neovent.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .auth-card {
@@ -1095,17 +1192,139 @@ body.menu-open {
     font-weight: 700;
 }
 
+/* Tarjetas visuales de inicio de sesión y registro */
+
+.auth-card-dark {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 26px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 24px 55px rgba(2, 16, 43, 0.20), 0 0 0 1px rgba(56, 189, 248, 0.05);
+    color: #ffffff;
+}
+
+.login-card {
+    background-color: #031633;
+    background-image: linear-gradient( rgba(2, 18, 48, 0.08), rgba(3, 36, 78, 0.10) ), url("/images/fondo-cuadro-login.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.register-card {
+    background-color: #031633;
+    background-image: linear-gradient( rgba(2, 18, 48, 0.08), rgba(3, 36, 78, 0.10) ), url("/images/fondo-cuadro-registro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.auth-card-dark .auth-header span {
+    color: #38bdf8;
+}
+
+.auth-card-dark .auth-header h1 {
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.auth-card-dark .auth-header p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.auth-card-dark .auth-field label {
+    color: #ffffff;
+}
+
+.auth-card-dark .auth-field input {
+    background: rgba(2, 18, 48, 0.68);
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+    .auth-card-dark .auth-field input::placeholder {
+        color: rgba(219, 234, 254, 0.62);
+    }
+
+    .auth-card-dark .auth-field input:focus {
+        background: rgba(2, 24, 60, 0.82);
+        border-color: #38bdf8;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13), 0 0 18px rgba(0, 126, 255, 0.10);
+        outline: none;
+    }
+
+.auth-card-dark .auth-main-button {
+    background: linear-gradient( 135deg, #008cff 0%, #0057d9 58%, #0047b5 100% );
+    color: #ffffff;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 12px 26px rgba(0, 87, 217, 0.34);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+    .auth-card-dark .auth-main-button:hover {
+        background: linear-gradient( 135deg, #16a3ff 0%, #0068ed 55%, #0057d9 100% );
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(0, 87, 217, 0.42);
+    }
+
+.auth-card-dark .auth-footer,
+.auth-card-dark .auth-alt-link {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+    .auth-card-dark .auth-footer a,
+    .auth-card-dark .auth-alt-link a {
+        color: #38bdf8;
+        font-weight: 900;
+    }
+
+        .auth-card-dark .auth-footer a:hover,
+        .auth-card-dark .auth-alt-link a:hover {
+            color: #7dd3fc;
+        }
+
+.auth-card-dark .text-danger {
+    color: #fecaca !important;
+}
+
+.auth-card-dark .auth-alert {
+    background: rgba(127, 29, 29, 0.42);
+    border: 1px solid rgba(254, 202, 202, 0.30);
+    color: #fee2e2;
+}
+
+.auth-card-dark .auth-success {
+    background: rgba(6, 95, 70, 0.40);
+    border: 1px solid rgba(94, 234, 212, 0.30);
+    color: #ccfbf1;
+}
+
+    .auth-card-dark .auth-success strong,
+    .auth-card-dark .auth-success span {
+        color: #ccfbf1;
+    }
 
 /* =========================================================
-   8. LAYOUT ADMINISTRATIVO
+   8. Layout administrativo
 ========================================================= */
 
 .app-shell {
     display: flex;
     min-height: 100vh;
-    background: var(--bg);
+    background-color: #f4f8ff;
+    background-image: linear-gradient( rgba(244, 248, 255, 0.28), rgba(238, 246, 255, 0.28) ), url("/images/fondo-general-neovent.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
+/* Menú lateral del área administrativa */
 .side-panel {
     width: 292px;
     min-height: 100vh;
@@ -1235,7 +1454,9 @@ body.menu-open {
     margin-top: auto;
     padding-bottom: 8px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
 }
 
 .logout-link {
@@ -1244,20 +1465,184 @@ body.menu-open {
     background: rgba(255, 255, 255, 0.10);
 }
 
-    .logout-link:hover {
-        background: rgba(255, 255, 255, 0.18);
+.delete-account-link {
+    width: 88%;
+    justify-content: center;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(254, 202, 202, 0.16);
+    color: #fecaca;
+}
+
+    .delete-account-link:hover {
+        background: rgba(239, 68, 68, 0.22);
+        color: #ffffff;
+        border-color: rgba(254, 202, 202, 0.28);
+        transform: translateX(0);
     }
 
+/* Confirmación y estilos para eliminar la cuenta */
+
+.delete-account-page {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.delete-account-card {
+    width: min(560px, 100%);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 34px;
+    text-align: center;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+}
+
+.delete-account-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+    .delete-account-icon svg {
+        width: 30px;
+        height: 30px;
+        fill: currentColor;
+    }
+
+.delete-account-label {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.delete-account-card h1 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.delete-account-card > p {
+    max-width: 450px;
+    margin: 14px auto 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.delete-account-warning {
+    padding: 16px 18px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+    .delete-account-warning strong {
+        display: block;
+        color: #9a3412;
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    .delete-account-warning span {
+        color: #c2410c;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+.delete-account-user {
+    padding: 14px 18px;
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+    .delete-account-user span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .delete-account-user strong {
+        color: var(--dark);
+        font-size: 15px;
+        font-weight: 900;
+    }
+
+.delete-account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+    .delete-account-actions form {
+        margin: 0;
+    }
+
+.delete-account-cancel,
+.delete-account-confirm {
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.delete-account-cancel {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+.delete-account-confirm {
+    border: none;
+    background: #dc2626;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(220, 38, 38, 0.20);
+}
+
+    .delete-account-confirm:hover {
+        background: #b91c1c;
+    }
+
+.logout-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Área principal donde se muestran los módulos */
 .main-panel {
     margin-left: 292px;
     width: calc(100% - 292px);
     min-height: 100vh;
     padding: 34px;
+    background-image: linear-gradient( rgba(244, 248, 255, 0.38), rgba(238, 246, 255, 0.38) ), url("/images/fondo-general-neovent.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
-
 /* =========================================================
-   9. DASHBOARD
+   9. Panel principal
 ========================================================= */
 
 .admin-dashboard {
@@ -1593,9 +1978,8 @@ body.menu-open {
     line-height: 1.55;
 }
 
-
 /* =========================================================
-   10. MÓDULOS ADMIN: ESPACIOS, EVENTOS, RESERVAS
+   10. Módulos de Espacios, Eventos y Reservas
 ========================================================= */
 
 .spaces-page,
@@ -2008,9 +2392,8 @@ body.menu-open {
         box-shadow: 0 10px 20px rgba(15, 23, 42, 0.10);
     }
 
-
 /* =========================================================
-   11. FORMULARIOS, DETALLES, DELETE Y MIS RESERVAS
+   11. Formularios, detalles y acciones de reservas
 ========================================================= */
 
 .form-card-header {
@@ -2278,271 +2661,8 @@ body.menu-open {
     color: #334155;
 }
 
-
 /* =========================================================
-   12. BOOTSTRAP GENERAL
-========================================================= */
-
-.container {
-    max-width: 100%;
-}
-
-h1 {
-    font-weight: 850;
-    color: var(--dark);
-    letter-spacing: -0.4px;
-}
-
-.card {
-    border: 1px solid rgba(219, 228, 240, 0.95);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-}
-
-.card-header {
-    border: none;
-    font-weight: 800;
-    padding: 16px 20px;
-}
-
-.table {
-    border-radius: 18px;
-    overflow: hidden;
-    background: white;
-    box-shadow: var(--shadow);
-}
-
-.table-dark {
-    background: linear-gradient(90deg, var(--dark), var(--blue)) !important;
-}
-
-.btn {
-    border: none;
-    border-radius: 12px;
-    font-weight: 750;
-    padding: 9px 15px;
-}
-
-.btn-primary {
-    background: var(--blue);
-}
-
-    .btn-primary:hover {
-        background: #0047b5;
-    }
-
-.btn-success {
-    background: #16a34a;
-}
-
-.btn-danger {
-    background: var(--red);
-}
-
-.btn-warning {
-    background: #f6b800;
-    color: #111827;
-}
-
-.btn-info {
-    background: #0284c7;
-    color: white;
-}
-
-.btn-secondary {
-    background: #64748b;
-}
-
-
-/* =========================================================
-   13. RESPONSIVE
-========================================================= */
-
-@media (max-width: 1100px) {
-    .public-menu {
-        display: none;
-    }
-
-    .public-navbar {
-        padding: 12px 5%;
-    }
-
-    .spaces-header,
-    .spaces-toolbar,
-    .form-header,
-    .details-header,
-    .delete-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .toolbar-filters,
-    .search-box,
-    .filter-select {
-        width: 100%;
-    }
-
-    .search-box {
-        min-width: 100%;
-    }
-}
-
-@media (max-width: 1000px) {
-    .clean-summary-section,
-    .home-flow-row,
-    .admin-stats,
-    .dashboard-stats,
-    .admin-grid,
-    .dashboard-grid,
-    .form-grid,
-    .details-grid,
-    .delete-info {
-        grid-template-columns: 1fr;
-    }
-
-        .home-flow-section::before,
-        .home-flow-row::before {
-            display: none;
-        }
-
-    .home-about-center {
-        text-align: left;
-    }
-
-    .home-tags {
-        justify-content: flex-start;
-    }
-
-    .home-flow-row {
-        gap: 22px;
-    }
-
-    .clean-final-section {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .admin-welcome {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .side-panel {
-        width: 92px;
-        padding: 24px 14px;
-    }
-
-    .brand-text,
-    .profile-card div,
-    .profile-card-compact div,
-    .side-link span {
-        display: none;
-    }
-
-    .brand-area,
-    .profile-card,
-    .profile-card-compact,
-    .side-link {
-        justify-content: center;
-    }
-
-    .main-panel {
-        margin-left: 92px;
-        width: calc(100% - 92px);
-        padding: 22px;
-    }
-}
-
-@media (max-width: 760px) {
-    .public-actions .login-link,
-    .public-actions .register-link,
-    .public-user-box {
-        display: none;
-    }
-
-    .public-brand {
-        min-width: 0;
-    }
-
-        .public-brand h2 {
-            font-size: 22px;
-        }
-
-        .public-brand span {
-            max-width: 180px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-    .clean-home-hero {
-        min-height: 430px;
-        padding: 64px 6%;
-    }
-
-    .clean-hero-content h1 {
-        font-size: 34px;
-    }
-
-    .clean-hero-content p {
-        font-size: 15px;
-    }
-
-    .auth-page {
-        padding: 48px 6%;
-    }
-
-    .auth-card {
-        padding: 26px;
-    }
-
-    .admin-welcome h1,
-    .spaces-header h1,
-    .form-header h1,
-    .details-header h1,
-    .delete-header h1 {
-        font-size: 26px;
-    }
-}
-
-@media (max-width: 560px) {
-    .clean-hero-actions,
-    .form-actions,
-    .details-actions,
-    .delete-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .clean-btn,
-    .module-main-button,
-    .form-secondary-button,
-    .clean-final-section a {
-        width: 100%;
-    }
-
-    .main-panel {
-        padding: 18px;
-    }
-
-    .spaces-card,
-    .form-card,
-    .details-card,
-    .delete-card {
-        padding: 18px;
-        border-radius: 18px;
-    }
-
-    .spaces-table th,
-    .spaces-table td,
-    .custom-table th,
-    .custom-table td {
-        white-space: nowrap;
-    }
-}
-/* =========================================================
-   BOTONES DE CAMBIO DE ESTADO - RESERVAS ADMIN
+   12. Acciones de estado para reservas
 ========================================================= */
 
 .state-form {
@@ -2585,9 +2705,10 @@ h1 {
     }
 
 /* =========================================================
-   PANEL DEL CLIENTE - MIS RESERVAS
+   13. Panel del cliente - Mis reservas
 ========================================================= */
 
+/* Resumen de reservas del cliente */
 .client-resume-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2731,7 +2852,6 @@ h1 {
         font-size: 20px;
     }
 
-/* Ajuste fino para que el encabezado de Mis reservas no se vea tan grande */
 .spaces-page .spaces-header {
     padding: 24px 32px;
 }
@@ -2745,16 +2865,271 @@ h1 {
         max-width: 720px;
     }
 
+/* =========================================================
+   14. Ajustes generales de Bootstrap
+========================================================= */
+
+.container {
+    max-width: 100%;
+}
+
+h1 {
+    font-weight: 850;
+    color: var(--dark);
+    letter-spacing: -0.4px;
+}
+
+.card {
+    border: 1px solid rgba(219, 228, 240, 0.95);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    border: none;
+    font-weight: 800;
+    padding: 16px 20px;
+}
+
+.table {
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.table-dark {
+    background: linear-gradient(90deg, var(--dark), var(--blue)) !important;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    font-weight: 750;
+    padding: 9px 15px;
+}
+
+.btn-primary {
+    background: var(--blue);
+}
+
+    .btn-primary:hover {
+        background: #0047b5;
+    }
+
+.btn-success {
+    background: #16a34a;
+}
+
+.btn-danger {
+    background: var(--red);
+}
+
+.btn-warning {
+    background: #f6b800;
+    color: #111827;
+}
+
+.btn-info {
+    background: #0284c7;
+    color: white;
+}
+
+.btn-secondary {
+    background: #64748b;
+}
+
+/* =========================================================
+   15. Adaptación a diferentes tamaños de pantalla
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .public-menu {
+        display: none;
+    }
+
+    .public-navbar {
+        padding: 12px 5%;
+    }
+
+    .spaces-header,
+    .spaces-toolbar,
+    .form-header,
+    .details-header,
+    .delete-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toolbar-filters,
+    .search-box,
+    .filter-select {
+        width: 100%;
+    }
+
+    .search-box {
+        min-width: 100%;
+    }
+}
+
 @media (max-width: 1000px) {
+
+    .clean-summary-section,
+    .home-flow-row,
+    .admin-stats,
+    .dashboard-stats,
+    .admin-grid,
+    .dashboard-grid,
+    .form-grid,
+    .details-grid,
+    .delete-info,
     .client-resume-grid,
     .client-reservation-cards,
     .client-reservation-info {
         grid-template-columns: 1fr;
     }
 
+        .home-flow-section::before,
+        .home-flow-row::before {
+            display: none;
+        }
+
+    .home-about-center {
+        text-align: left;
+    }
+
+    .home-tags {
+        justify-content: flex-start;
+    }
+
+    .home-flow-row {
+        gap: 22px;
+    }
+
+    .clean-final-section,
+    .admin-welcome,
     .client-reservation-top,
     .client-reservation-footer {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .side-panel {
+        width: 92px;
+        padding: 24px 14px;
+    }
+
+    .brand-text,
+    .profile-card div,
+    .profile-card-compact div,
+    .side-link span {
+        display: none;
+    }
+
+    .brand-area,
+    .profile-card,
+    .profile-card-compact,
+    .side-link {
+        justify-content: center;
+    }
+
+    .main-panel {
+        margin-left: 292px;
+        width: calc(100% - 292px);
+        min-height: 100vh;
+        padding: 34px;
+        background: transparent;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .public-actions .login-link,
+    .public-actions .register-link,
+    .public-user-box {
+        display: none;
+    }
+
+    .public-brand {
+        min-width: 0;
+    }
+
+        .public-brand h2 {
+            font-size: 22px;
+        }
+
+        .public-brand span {
+            max-width: 180px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .clean-home-hero {
+        min-height: 430px;
+        padding: 64px 6%;
+    }
+
+    .clean-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .clean-hero-content p {
+        font-size: 15px;
+    }
+
+    .auth-page {
+        padding: 48px 6%;
+    }
+
+    .auth-card {
+        padding: 26px;
+    }
+
+    .admin-welcome h1,
+    .spaces-header h1,
+    .form-header h1,
+    .details-header h1,
+    .delete-header h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .clean-hero-actions,
+    .form-actions,
+    .details-actions,
+    .delete-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .clean-btn,
+    .module-main-button,
+    .form-secondary-button,
+    .clean-final-section a {
+        width: 100%;
+    }
+
+    .main-panel {
+        padding: 18px;
+    }
+
+    .spaces-card,
+    .form-card,
+    .details-card,
+    .delete-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .spaces-table th,
+    .spaces-table td,
+    .custom-table th,
+    .custom-table td {
+        white-space: nowrap;
     }
 }

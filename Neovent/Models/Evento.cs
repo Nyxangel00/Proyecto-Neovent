@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Neovent.Models
 {
+    // Representa los eventos registrados en el sistema.
     public class Evento
     {
         [Key]
@@ -27,6 +28,7 @@ namespace Neovent.Models
 
         public int IdEstadoEvento { get; set; }
 
+        // Relación con el espacio donde se realiza el evento.
         [ForeignKey("IdEspacio")]
         public Espacio? Espacio { get; set; }
     }

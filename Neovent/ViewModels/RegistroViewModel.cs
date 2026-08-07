@@ -2,6 +2,7 @@
 
 namespace Neovent.ViewModels
 {
+    // Contiene los datos necesarios para registrar un nuevo usuario.
     public class RegistroViewModel
     {
         [Required(ErrorMessage = "El nombre completo es obligatorio.")]

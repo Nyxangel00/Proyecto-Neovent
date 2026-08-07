@@ -15,11 +15,13 @@ namespace Neovent.Controllers
             _context = context;
         }
 
+        // Muestra la pantalla de inicio de sesión.
         public IActionResult Login()
         {
             return View();
         }
 
+        // Valida las credenciales e inicia la sesión del usuario.
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
@@ -29,7 +31,10 @@ namespace Neovent.Controllers
             }
 
             var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(u => u.Correo == model.Correo && u.Contrasena == model.Contrasena);
+                .FirstOrDefaultAsync(u =>
+                    u.Correo == model.Correo &&
+                    u.Contrasena == model.Contrasena &&
+                    u.Estado == true);
 
             if (usuario == null)
             {
@@ -43,8 +48,12 @@ namespace Neovent.Controllers
             HttpContext.Session.SetInt32("IdUsuario", usuario.IdUsuario);
             HttpContext.Session.SetString("NombreUsuario", usuario.NombreCompleto);
             HttpContext.Session.SetInt32("IdRol", usuario.IdRol);
-            HttpContext.Session.SetString("NombreRol", rol != null ? rol.NombreRol : "Sin rol");
+            HttpContext.Session.SetString(
+                "NombreRol",
+                rol != null ? rol.NombreRol : "Sin rol"
+            );
 
+            // Administrador y encargado ingresan al panel principal.
             if (usuario.IdRol == 1 || usuario.IdRol == 2)
             {
                 return RedirectToAction("Index", "Dashboard");
@@ -53,11 +62,13 @@ namespace Neovent.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        // Muestra el formulario de registro.
         public IActionResult Registro()
         {
             return View();
         }
 
+        // Registra un nuevo cliente en el sistema.
         [HttpPost]
         public async Task<IActionResult> Registro(RegistroViewModel model)
         {
@@ -88,21 +99,101 @@ namespace Neovent.Controllers
             _context.Usuarios.Add(usuario);
             await _context.SaveChangesAsync();
 
-            TempData["Mensaje"] = "Registro realizado correctamente. Ahora puede iniciar sesión.";
+            TempData["Mensaje"] =
+                "Registro realizado correctamente. Ahora puede iniciar sesión.";
 
             return RedirectToAction("Login");
         }
 
+        // Muestra la confirmación para eliminar la cuenta del cliente.
+        [HttpGet]
+        public async Task<IActionResult> EliminarCuenta()
+        {
+            var idUsuario = HttpContext.Session.GetInt32("IdUsuario");
+            var idRol = HttpContext.Session.GetInt32("IdRol");
+
+            if (idUsuario == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            // Esta opción está disponible únicamente para clientes.
+            if (idRol != 3)
+            {
+                return RedirectToAction("AccesoDenegado");
+            }
+
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(u =>
+                    u.IdUsuario == idUsuario.Value &&
+                    u.Estado == true);
+
+            if (usuario == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login");
+            }
+
+            ViewBag.NombreUsuario = usuario.NombreCompleto;
+
+            return View();
+        }
+
+        // Realiza la eliminación lógica de la cuenta.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminarCuenta()
+        {
+            var idUsuario = HttpContext.Session.GetInt32("IdUsuario");
+            var idRol = HttpContext.Session.GetInt32("IdRol");
+
+            if (idUsuario == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            // Impide que administrador o encargado utilicen esta opción.
+            if (idRol != 3)
+            {
+                return RedirectToAction("AccesoDenegado");
+            }
+
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario.Value);
+
+            if (usuario == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login");
+            }
+
+            // Se conserva el IdUsuario para mantener el historial de reservas.
+            usuario.NombreCompleto = "Cuenta eliminada";
+            usuario.Correo = $"eliminada_{usuario.IdUsuario}@neovent.local";
+            usuario.Contrasena = Guid.NewGuid().ToString("N");
+            usuario.Estado = false;
+
+            await _context.SaveChangesAsync();
+
+            // Finaliza la sesión después de eliminar la cuenta.
+            HttpContext.Session.Clear();
+
+            TempData["Mensaje"] = "Tu cuenta fue eliminada correctamente.";
+
+            return RedirectToAction("Login");
+        }
+
+        // Cierra la sesión actual.
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
-
             return RedirectToAction("Index", "Home");
         }
+
+        // Muestra la vista cuando el usuario no tiene permisos.
         public IActionResult AccesoDenegado()
         {
             return View();
         }
     }
-
 }

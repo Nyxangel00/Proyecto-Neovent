@@ -1,16 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Neovent.Models;
-using System.Diagnostics;
 
 namespace Neovent.Data
 {
+    // Contexto principal para la conexión y manejo de la base de datos.
     public class ApplicationDbContext : DbContext
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        public ApplicationDbContext(
+            DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
         }
 
+        // Tablas utilizadas por el sistema.
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<Rol> Roles { get; set; }
         public DbSet<Espacio> Espacios { get; set; }

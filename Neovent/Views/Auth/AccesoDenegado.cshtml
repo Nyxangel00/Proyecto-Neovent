@@ -3,23 +3,23 @@
     ViewData["Title"] = "Acceso Denegado";
 }
 
+@* Mensaje mostrado cuando el usuario intenta acceder a una sección sin permiso. *@
 <section class="auth-page">
-
     <div class="auth-card">
-
         <div class="auth-header">
             <span>Acceso restringido</span>
             <h1>No tienes permiso</h1>
+
             <p>
                 Tu usuario no tiene autorización para ingresar a esta sección del sistema.
                 Si necesitas acceso administrativo, comunícate con el administrador.
             </p>
         </div>
 
-        <a asp-controller="Home" asp-action="Index" class="auth-main-button text-center text-decoration-none">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="auth-main-button text-center text-decoration-none">
             Volver al inicio
         </a>
-
     </div>
-
 </section>

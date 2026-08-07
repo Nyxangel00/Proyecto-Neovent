@@ -1,34 +1,36 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Neovent.Data;
-using Neovent.Models;
 using Neovent.Filters;
+using Neovent.Models;
 
 namespace Neovent.Controllers
 {
     public class EspaciosController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _environment;
 
-        public EspaciosController(ApplicationDbContext context)
+        public EspaciosController(
+            ApplicationDbContext context,
+            IWebHostEnvironment environment)
         {
             _context = context;
+            _environment = environment;
         }
 
-        // GET: Espacios
-        // Esta parte queda pública para que cualquier usuario pueda ver los espacios.
+        // Muestra la lista de espacios disponibles.
         public async Task<IActionResult> Index()
         {
             return View(await _context.Espacios.ToListAsync());
         }
 
-        // GET: Espacios/Details/5
-        // Esta parte también queda pública para que el cliente pueda ver detalles del espacio.
+        // Muestra la información detallada de un espacio.
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -37,7 +39,7 @@ namespace Neovent.Controllers
             }
 
             var espacio = await _context.Espacios
-                .FirstOrDefaultAsync(m => m.IdEspacio == id);
+                .FirstOrDefaultAsync(e => e.IdEspacio == id);
 
             if (espacio == null)
             {
@@ -47,33 +49,63 @@ namespace Neovent.Controllers
             return View(espacio);
         }
 
-        // GET: Espacios/Create
-        // Solo Administrador y Encargado pueden crear espacios.
+        // Muestra el formulario para crear un espacio.
         [AutorizarRol(1, 2)]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Espacios/Create
-        // Solo Administrador y Encargado pueden guardar nuevos espacios.
+        // Guarda un nuevo espacio y su imagen, si fue seleccionada.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
-        public async Task<IActionResult> Create([Bind("IdEspacio,NombreEspacio,TipoEspacio,Capacidad,Descripcion,Estado")] Espacio espacio)
+        public async Task<IActionResult> Create(
+            [Bind("IdEspacio,NombreEspacio,TipoEspacio,Capacidad,Descripcion,Estado")] Espacio espacio,
+            IFormFile? ImagenArchivo)
         {
             if (ModelState.IsValid)
             {
+                if (ImagenArchivo != null && ImagenArchivo.Length > 0)
+                {
+                    string carpeta = Path.Combine(
+                        _environment.WebRootPath,
+                        "images",
+                        "espacios"
+                    );
+
+                    if (!Directory.Exists(carpeta))
+                    {
+                        Directory.CreateDirectory(carpeta);
+                    }
+
+                    string nombreArchivo =
+                        Guid.NewGuid().ToString() +
+                        Path.GetExtension(ImagenArchivo.FileName);
+
+                    string rutaCompleta =
+                        Path.Combine(carpeta, nombreArchivo);
+
+                    using (var stream = new FileStream(
+                        rutaCompleta,
+                        FileMode.Create))
+                    {
+                        await ImagenArchivo.CopyToAsync(stream);
+                    }
+
+                    espacio.Imagen = nombreArchivo;
+                }
+
                 _context.Add(espacio);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
 
             return View(espacio);
         }
 
-        // GET: Espacios/Edit/5
-        // Solo Administrador y Encargado pueden entrar a editar.
+        // Muestra el formulario para editar un espacio.
         [AutorizarRol(1, 2)]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -92,12 +124,13 @@ namespace Neovent.Controllers
             return View(espacio);
         }
 
-        // POST: Espacios/Edit/5
-        // Solo Administrador y Encargado pueden guardar cambios.
+        // Guarda los cambios realizados en un espacio.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
-        public async Task<IActionResult> Edit(int id, [Bind("IdEspacio,NombreEspacio,TipoEspacio,Capacidad,Descripcion,Estado")] Espacio espacio)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("IdEspacio,NombreEspacio,TipoEspacio,Capacidad,Descripcion,Estado")] Espacio espacio)
         {
             if (id != espacio.IdEspacio)
             {
@@ -117,10 +150,8 @@ namespace Neovent.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+
+                    throw;
                 }
 
                 return RedirectToAction(nameof(Index));
@@ -129,8 +160,7 @@ namespace Neovent.Controllers
             return View(espacio);
         }
 
-        // GET: Espacios/Delete/5
-        // Solo Administrador y Encargado pueden entrar a eliminar.
+        // Muestra la confirmación antes de eliminar un espacio.
         [AutorizarRol(1, 2)]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -140,7 +170,7 @@ namespace Neovent.Controllers
             }
 
             var espacio = await _context.Espacios
-                .FirstOrDefaultAsync(m => m.IdEspacio == id);
+                .FirstOrDefaultAsync(e => e.IdEspacio == id);
 
             if (espacio == null)
             {
@@ -150,8 +180,7 @@ namespace Neovent.Controllers
             return View(espacio);
         }
 
-        // POST: Espacios/Delete/5
-        // Solo Administrador y Encargado pueden confirmar eliminación.
+        // Elimina el espacio seleccionado.
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
@@ -165,9 +194,11 @@ namespace Neovent.Controllers
             }
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 
+        // Comprueba si el espacio todavía existe en la base de datos.
         private bool EspacioExists(int id)
         {
             return _context.Espacios.Any(e => e.IdEspacio == id);

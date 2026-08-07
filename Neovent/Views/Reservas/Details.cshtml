@@ -9,12 +9,14 @@
                       Model.IdEstadoReserva == 4 ? "Finalizada" : "Sin definir";
 }
 
+@* Muestra la información completa de la reserva seleccionada. *@
 <div class="details-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Reservas</span>
             <h1>Detalles de la reserva</h1>
+
             <p>
                 Consulta la información completa de la reserva seleccionada dentro del sistema Neovent.
             </p>
@@ -115,7 +117,8 @@
                 Editar reserva
             </a>
 
-            <a asp-action="Index" class="form-secondary-button">
+            <a asp-action="Index"
+               class="form-secondary-button">
                 Volver a la lista
             </a>
         </div>

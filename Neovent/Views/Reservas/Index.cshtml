@@ -4,6 +4,7 @@
     ViewData["Title"] = "Reservas";
 }
 
+@* Administración general de las reservas registradas. *@
 <div class="reservations-page">
 
     @if (TempData["MensajeReservas"] != null)
@@ -18,18 +19,22 @@
         <div>
             <span class="module-label">Administración</span>
             <h1>Reservas</h1>
+
             <p>
-                Administra las reservas realizadas por los usuarios, fechas, horarios y espacios asignados.
+                Administra las reservas realizadas por los usuarios,
+                fechas, horarios y espacios asignados.
             </p>
         </div>
 
-        <a asp-action="Create" class="module-main-button">
+        <a asp-action="Create"
+           class="module-main-button">
             Nueva reserva
         </a>
     </section>
 
     <section class="spaces-card">
 
+        @* Herramientas para buscar y filtrar reservas. *@
         <div class="spaces-toolbar">
 
             <div class="toolbar-title">
@@ -40,24 +45,34 @@
             <div class="toolbar-filters">
 
                 <div class="search-box">
-                    <input type="text" id="buscarReserva" placeholder="Buscar reserva..." />
+                    <input type="text"
+                           id="buscarReserva"
+                           placeholder="Buscar reserva..." />
+
                     <svg viewBox="0 0 24 24">
                         <path d="M10 4A6 6 0 1 1 10 16A6 6 0 0 1 10 4ZM10 2A8 8 0 1 0 10 18A8 8 0 0 0 10 2ZM15.5 16.9L20.3 21.7L21.7 20.3L16.9 15.5L15.5 16.9Z" />
                     </svg>
                 </div>
 
-                <select id="filtroEspacioReserva" class="filter-select">
+                <select id="filtroEspacioReserva"
+                        class="filter-select">
                     <option value="">Todos los espacios</option>
-                    @foreach (var espacio in Model.Select(r => r.Espacio?.NombreEspacio).Distinct())
+
+                    @foreach (var espacio in Model
+                                        .Select(r => r.Espacio?.NombreEspacio)
+                                        .Distinct())
                     {
                         if (!string.IsNullOrEmpty(espacio))
                         {
-                            <option value="@espacio.ToLower()">@espacio</option>
+                            <option value="@espacio.ToLower()">
+                                @espacio
+                            </option>
                         }
                     }
                 </select>
 
-                <select id="filtroEstadoReserva" class="filter-select">
+                <select id="filtroEstadoReserva"
+                        class="filter-select">
                     <option value="">Todos los estados</option>
                     <option value="1">Pendiente</option>
                     <option value="2">Confirmada</option>
@@ -66,11 +81,14 @@
                 </select>
 
             </div>
-
         </div>
 
+        @* Tabla principal de reservas. *@
         <div class="table-responsive">
-            <table class="spaces-table" id="tablaReservas">
+
+            <table class="spaces-table"
+                   id="tablaReservas">
+
                 <thead>
                     <tr>
                         <th>Usuario</th>
@@ -86,11 +104,6 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        var estadoTexto = item.IdEstadoReserva == 1 ? "Pendiente" :
-                        item.IdEstadoReserva == 2 ? "Confirmada" :
-                        item.IdEstadoReserva == 3 ? "Cancelada" :
-                        item.IdEstadoReserva == 4 ? "Finalizada" : "Sin definir";
-
                         <tr data-usuario="@(item.Usuario?.NombreCompleto?.ToLower())"
                             data-espacio="@(item.Espacio?.NombreEspacio?.ToLower())"
                             data-estado="@item.IdEstadoReserva">
@@ -129,7 +142,10 @@
                                     <svg viewBox="0 0 24 24">
                                         <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
                                     </svg>
-                                    <span>@item.HoraInicio - @item.HoraFin</span>
+
+                                    <span>
+                                        @item.HoraInicio - @item.HoraFin
+                                    </span>
                                 </div>
                             </td>
 
@@ -177,25 +193,52 @@
 
                             <td>
                                 <div class="icon-actions">
+
+                                    @* Acciones disponibles según el estado actual. *@
                                     @if (item.IdEstadoReserva == 1)
                                     {
-                                        <form asp-action="CambiarEstado" method="post" class="state-form">
+                                        <form asp-action="CambiarEstado"
+                                              method="post"
+                                              class="state-form">
+
                                             @Html.AntiForgeryToken()
-                                            <input type="hidden" name="id" value="@item.IdReserva" />
-                                            <input type="hidden" name="nuevoEstado" value="2" />
-                                            <button type="submit" class="state-action confirm" title="Confirmar reserva">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.IdReserva" />
+
+                                            <input type="hidden"
+                                                   name="nuevoEstado"
+                                                   value="2" />
+
+                                            <button type="submit"
+                                                    class="state-action confirm"
+                                                    title="Confirmar reserva">
                                                 ✓
                                             </button>
                                         </form>
                                     }
 
-                                    @if (item.IdEstadoReserva == 1 || item.IdEstadoReserva == 2)
+                                    @if (item.IdEstadoReserva == 1 ||
+                                                                    item.IdEstadoReserva == 2)
                                     {
-                                        <form asp-action="CambiarEstado" method="post" class="state-form">
+                                        <form asp-action="CambiarEstado"
+                                              method="post"
+                                              class="state-form">
+
                                             @Html.AntiForgeryToken()
-                                            <input type="hidden" name="id" value="@item.IdReserva" />
-                                            <input type="hidden" name="nuevoEstado" value="3" />
-                                            <button type="submit" class="state-action cancel" title="Cancelar reserva">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.IdReserva" />
+
+                                            <input type="hidden"
+                                                   name="nuevoEstado"
+                                                   value="3" />
+
+                                            <button type="submit"
+                                                    class="state-action cancel"
+                                                    title="Cancelar reserva">
                                                 ×
                                             </button>
                                         </form>
@@ -203,11 +246,23 @@
 
                                     @if (item.IdEstadoReserva == 2)
                                     {
-                                        <form asp-action="CambiarEstado" method="post" class="state-form">
+                                        <form asp-action="CambiarEstado"
+                                              method="post"
+                                              class="state-form">
+
                                             @Html.AntiForgeryToken()
-                                            <input type="hidden" name="id" value="@item.IdReserva" />
-                                            <input type="hidden" name="nuevoEstado" value="4" />
-                                            <button type="submit" class="state-action finish" title="Finalizar reserva">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.IdReserva" />
+
+                                            <input type="hidden"
+                                                   name="nuevoEstado"
+                                                   value="4" />
+
+                                            <button type="submit"
+                                                    class="state-action finish"
+                                                    title="Finalizar reserva">
                                                 F
                                             </button>
                                         </form>
@@ -242,9 +297,11 @@
 
                                 </div>
                             </td>
+
                         </tr>
                     }
                 </tbody>
+
             </table>
         </div>
 
@@ -257,23 +314,38 @@
         const buscarReserva = document.getElementById("buscarReserva");
         const filtroEspacioReserva = document.getElementById("filtroEspacioReserva");
         const filtroEstadoReserva = document.getElementById("filtroEstadoReserva");
-        const filasReservas = document.querySelectorAll("#tablaReservas tbody tr");
 
+        const filasReservas = document.querySelectorAll(
+            "#tablaReservas tbody tr"
+        );
+
+        // Filtra las reservas por usuario, espacio y estado.
         function filtrarReservas() {
             const texto = buscarReserva.value.toLowerCase();
             const espacio = filtroEspacioReserva.value.toLowerCase();
             const estado = filtroEstadoReserva.value.toLowerCase();
 
             filasReservas.forEach(fila => {
-                const usuarioFila = fila.dataset.usuario;
-                const espacioFila = fila.dataset.espacio;
-                const estadoFila = fila.dataset.estado;
+                const usuarioFila = fila.dataset.usuario || "";
+                const espacioFila = fila.dataset.espacio || "";
+                const estadoFila = fila.dataset.estado || "";
 
                 const coincideUsuario = usuarioFila.includes(texto);
-                const coincideEspacio = espacio === "" || espacioFila === espacio;
-                const coincideEstado = estado === "" || estadoFila === estado;
 
-                fila.style.display = coincideUsuario && coincideEspacio && coincideEstado ? "" : "none";
+                const coincideEspacio =
+                    espacio === "" ||
+                    espacioFila === espacio;
+
+                const coincideEstado =
+                    estado === "" ||
+                    estadoFila === estado;
+
+                fila.style.display =
+                    coincideUsuario &&
+                    coincideEspacio &&
+                    coincideEstado
+                        ? ""
+                        : "none";
             });
         }
 

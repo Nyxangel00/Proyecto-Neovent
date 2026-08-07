@@ -2,6 +2,7 @@
 
 namespace Neovent.ViewModels
 {
+    // Contiene los datos necesarios para iniciar sesión.
     public class LoginViewModel
     {
         [Required(ErrorMessage = "El correo es obligatorio.")]

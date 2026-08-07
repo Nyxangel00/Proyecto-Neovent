@@ -2,6 +2,7 @@
 
 namespace Neovent.Models
 {
+    // Representa los roles utilizados para controlar el acceso al sistema.
     public class Rol
     {
         [Key]

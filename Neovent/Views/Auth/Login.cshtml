@@ -5,9 +5,9 @@
     ViewData["Title"] = "Iniciar Sesión";
 }
 
+@* Formulario de acceso al sistema. *@
 <section class="auth-page">
-
-    <div class="auth-card">
+    <div class="auth-card auth-card-dark login-card">
 
         <div class="auth-header">
             <span>Acceso al sistema</span>
@@ -32,7 +32,6 @@
         }
 
         <form asp-action="Login" method="post">
-
             <div class="auth-field">
                 <label asp-for="Correo">Correo electrónico</label>
                 <input asp-for="Correo" placeholder="ejemplo@correo.com" />
@@ -48,16 +47,17 @@
             <button type="submit" class="auth-main-button">
                 Ingresar
             </button>
-
         </form>
 
         <div class="auth-footer">
             <span>¿No tienes cuenta?</span>
-            <a asp-controller="Auth" asp-action="Registro">Crear cuenta</a>
+            <a asp-controller="Auth"
+               asp-action="Registro">
+                Crear cuenta
+            </a>
         </div>
 
     </div>
-
 </section>
 
 @section Scripts {

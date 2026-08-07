@@ -9,12 +9,14 @@
                       Model.IdEstadoReserva == 4 ? "Finalizada" : "Sin definir";
 }
 
+@* Confirmación antes de eliminar una reserva del sistema. *@
 <div class="delete-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Reservas</span>
             <h1>Eliminar reserva</h1>
+
             <p>
                 Revisa la información de la reserva antes de confirmar su eliminación del sistema.
             </p>
@@ -34,9 +36,10 @@
             <div>
                 <span>Confirmación requerida</span>
                 <h2>¿Deseas eliminar esta reserva?</h2>
+
                 <p>
-                    Esta acción quitará la reserva seleccionada del sistema. Antes de continuar,
-                    verifica que realmente deseas eliminarla.
+                    Esta acción quitará la reserva seleccionada del sistema.
+                    Antes de continuar, verifica que realmente deseas eliminarla.
                 </p>
             </div>
 
@@ -76,15 +79,18 @@
 
         </div>
 
-        <form asp-action="Delete" class="delete-actions">
+        <form asp-action="Delete"
+              class="delete-actions">
 
             <input type="hidden" asp-for="IdReserva" />
 
-            <button type="submit" class="delete-main-button">
+            <button type="submit"
+                    class="delete-main-button">
                 Sí, eliminar reserva
             </button>
 
-            <a asp-action="Index" class="form-secondary-button">
+            <a asp-action="Index"
+               class="form-secondary-button">
                 Cancelar
             </a>
 

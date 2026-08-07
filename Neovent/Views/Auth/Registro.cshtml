@@ -5,9 +5,9 @@
     ViewData["Title"] = "Registrarse";
 }
 
+@* Formulario para registrar un nuevo usuario. *@
 <section class="auth-page">
-
-    <div class="auth-card">
+    <div class="auth-card auth-card-dark register-card">
 
         <div class="auth-header">
             <span>Nuevo usuario</span>
@@ -25,7 +25,6 @@
         }
 
         <form asp-action="Registro" method="post">
-
             <div class="auth-field">
                 <label asp-for="NombreCompleto">Nombre completo</label>
                 <input asp-for="NombreCompleto" placeholder="Ingrese su nombre completo" />
@@ -53,16 +52,17 @@
             <button type="submit" class="auth-main-button">
                 Crear cuenta
             </button>
-
         </form>
 
         <div class="auth-footer">
             <span>¿Ya tienes cuenta?</span>
-            <a asp-controller="Auth" asp-action="Login">Iniciar sesión</a>
+            <a asp-controller="Auth"
+               asp-action="Login">
+                Iniciar sesión
+            </a>
         </div>
 
     </div>
-
 </section>
 
 @section Scripts {

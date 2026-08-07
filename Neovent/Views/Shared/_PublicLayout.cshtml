@@ -13,11 +13,16 @@
 
     if (!string.IsNullOrEmpty(nombreUsuario))
     {
-        var partesNombre = nombreUsuario.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+        var partesNombre = nombreUsuario.Split(
+            " ",
+            StringSplitOptions.RemoveEmptyEntries
+        );
 
         if (partesNombre.Length >= 2)
         {
-            inicialesUsuario = partesNombre[0].Substring(0, 1).ToUpper() + partesNombre[1].Substring(0, 1).ToUpper();
+            inicialesUsuario =
+                partesNombre[0].Substring(0, 1).ToUpper() +
+                partesNombre[1].Substring(0, 1).ToUpper();
         }
         else
         {
@@ -28,26 +33,42 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - Neovent</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
 </head>
 
 <body class="public-body">
 
+    @* Barra de navegación principal de la interfaz pública. *@
     <header class="public-navbar modern-public-navbar">
 
         <div class="public-brand">
+
             <div class="public-logo">
                 <svg viewBox="0 0 64 64">
-                    <rect x="6" y="6" width="52" height="52" rx="18" />
+                    <rect x="6"
+                          y="6"
+                          width="52"
+                          height="52"
+                          rx="18" />
+
                     <path d="M20 44V20L44 44V20" />
-                    <circle cx="44" cy="20" r="4" />
+
+                    <circle cx="44"
+                            cy="20"
+                            r="4" />
                 </svg>
             </div>
 
@@ -55,40 +76,70 @@
                 <h2>Neovent</h2>
                 <span>Eventos, espacios y reservas tecnológicas</span>
             </div>
+
         </div>
 
+        @* Las opciones disponibles cambian según el rol del usuario. *@
         <nav class="public-menu">
-            <a asp-controller="Home" asp-action="Index">Inicio</a>
-            <a asp-controller="Espacios" asp-action="Index">Espacios</a>
-            <a asp-controller="Eventos" asp-action="Index">Eventos</a>
-            <a asp-controller="Reservas" asp-action="Create">Reservar</a>
+
+            <a asp-controller="Home"
+               asp-action="Index">
+                Inicio
+            </a>
+
+            <a asp-controller="Espacios"
+               asp-action="Index">
+                Espacios
+            </a>
+
+            <a asp-controller="Eventos"
+               asp-action="Index">
+                Eventos
+            </a>
+
+            <a asp-controller="Reservas"
+               asp-action="Create">
+                Reservar
+            </a>
 
             @if (esCliente)
             {
-                <a asp-controller="Reservas" asp-action="MisReservas">Mis reservas</a>
+                <a asp-controller="Reservas"
+                   asp-action="MisReservas">
+                    Mis reservas
+                </a>
             }
 
             @if (esAdmin)
             {
-                <a asp-controller="Dashboard" asp-action="Index">Panel administrativo</a>
+                <a asp-controller="Dashboard"
+                   asp-action="Index">
+                    Panel administrativo
+                </a>
             }
+
         </nav>
 
         <div class="public-actions">
 
             @if (!haySesion)
             {
-                <a asp-controller="Auth" asp-action="Login" class="login-link">
+                <a asp-controller="Auth"
+                   asp-action="Login"
+                   class="login-link">
                     Iniciar sesión
                 </a>
 
-                <a asp-controller="Auth" asp-action="Registro" class="register-link">
+                <a asp-controller="Auth"
+                   asp-action="Registro"
+                   class="register-link">
                     Registrarse
                 </a>
             }
             else
             {
                 <div class="public-user-box user-chip-modern">
+
                     <div class="user-chip-avatar">
                         @inicialesUsuario
                     </div>
@@ -97,14 +148,20 @@
                         <span>@nombreUsuario</span>
                         <small>@nombreRol</small>
                     </div>
+
                 </div>
 
-                <a asp-controller="Auth" asp-action="Logout" class="login-link">
+                <a asp-controller="Auth"
+                   asp-action="Logout"
+                   class="login-link">
                     Cerrar sesión
                 </a>
             }
 
-            <button type="button" class="hamburger-button" id="openPublicMenu" title="Abrir menú">
+            <button type="button"
+                    class="hamburger-button"
+                    id="openPublicMenu"
+                    title="Abrir menú">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -114,17 +171,30 @@
 
     </header>
 
-    <div class="menu-overlay" id="menuOverlay"></div>
+    <div class="menu-overlay"
+         id="menuOverlay"></div>
 
-    <aside class="public-drawer" id="publicDrawer">
+    @* Menú lateral utilizado en pantallas pequeñas. *@
+    <aside class="public-drawer"
+           id="publicDrawer">
 
         <div class="drawer-header">
+
             <div class="drawer-brand">
+
                 <div class="public-logo">
                     <svg viewBox="0 0 64 64">
-                        <rect x="6" y="6" width="52" height="52" rx="18" />
+                        <rect x="6"
+                              y="6"
+                              width="52"
+                              height="52"
+                              rx="18" />
+
                         <path d="M20 44V20L44 44V20" />
-                        <circle cx="44" cy="20" r="4" />
+
+                        <circle cx="44"
+                                cy="20"
+                                r="4" />
                     </svg>
                 </div>
 
@@ -132,22 +202,30 @@
                     <h3>Neovent</h3>
                     <span>Espacios tecnológicos</span>
                 </div>
+
             </div>
 
-            <button type="button" class="drawer-close" id="closePublicMenu" title="Cerrar menú">
+            <button type="button"
+                    class="drawer-close"
+                    id="closePublicMenu"
+                    title="Cerrar menú">
                 ×
             </button>
+
         </div>
 
         @if (!haySesion)
         {
-            <a asp-controller="Auth" asp-action="Registro" class="drawer-main-button">
+            <a asp-controller="Auth"
+               asp-action="Registro"
+               class="drawer-main-button">
                 Registrarse
             </a>
         }
         else
         {
             <div class="drawer-user-card drawer-user-card-modern">
+
                 <div class="user-chip-avatar">
                     @inicialesUsuario
                 </div>
@@ -156,23 +234,46 @@
                     <strong>@nombreUsuario</strong>
                     <span>@nombreRol</span>
                 </div>
+
             </div>
         }
 
         <nav class="drawer-menu">
-            <a asp-controller="Home" asp-action="Index">Inicio</a>
-            <a asp-controller="Espacios" asp-action="Index">Espacios disponibles</a>
-            <a asp-controller="Eventos" asp-action="Index">Eventos tecnológicos</a>
-            <a asp-controller="Reservas" asp-action="Create">Solicitar reserva</a>
+
+            <a asp-controller="Home"
+               asp-action="Index">
+                Inicio
+            </a>
+
+            <a asp-controller="Espacios"
+               asp-action="Index">
+                Espacios disponibles
+            </a>
+
+            <a asp-controller="Eventos"
+               asp-action="Index">
+                Eventos tecnológicos
+            </a>
+
+            <a asp-controller="Reservas"
+               asp-action="Create">
+                Solicitar reserva
+            </a>
 
             @if (esCliente)
             {
-                <a asp-controller="Reservas" asp-action="MisReservas">Mis reservas</a>
+                <a asp-controller="Reservas"
+                   asp-action="MisReservas">
+                    Mis reservas
+                </a>
             }
 
             @if (esAdmin)
             {
-                <a asp-controller="Dashboard" asp-action="Index">Panel administrativo</a>
+                <a asp-controller="Dashboard"
+                   asp-action="Index">
+                    Panel administrativo
+                </a>
             }
 
             <a href="https://wa.me/50670881588?text=Hola,%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20en%20Neovent.%0A%0AEstoy%20interesado(a)%20en%20reservar%20un%20espacio%20tecnol%C3%B3gico%20para%20una%20actividad.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20disponibilidad,%20precios,%20horarios%20y%20requisitos%20para%20confirmar%20la%20reserva."
@@ -182,31 +283,41 @@
 
             @if (haySesion)
             {
-                <a asp-controller="Auth" asp-action="Logout" class="drawer-logout">
+                <a asp-controller="Auth"
+                   asp-action="Logout"
+                   class="drawer-logout">
                     Cerrar sesión
                 </a>
             }
             else
             {
-                <a asp-controller="Auth" asp-action="Login">
+                <a asp-controller="Auth"
+                   asp-action="Login">
                     Iniciar sesión
                 </a>
             }
+
         </nav>
 
     </aside>
 
+    @* Contenido correspondiente a cada vista pública. *@
     <main>
         @RenderBody()
     </main>
 
+    @* Acceso rápido para consultas por WhatsApp. *@
     <a href="https://wa.me/50670881588?text=Hola,%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20en%20Neovent.%0A%0AEstoy%20interesado(a)%20en%20reservar%20un%20espacio%20tecnol%C3%B3gico%20para%20una%20actividad.%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20disponibilidad,%20precios,%20horarios%20y%20requisitos%20para%20confirmar%20la%20reserva."
        target="_blank"
        class="public-whatsapp"
        title="Cotizar por WhatsApp">
+
         <svg viewBox="0 0 32 32">
+
             <path d="M16.01 3C8.83 3 3 8.72 3 15.76C3 18.05 3.62 20.28 4.81 22.22L3.6 29L10.58 27.22C12.25 28.07 14.12 28.52 16.01 28.52C23.18 28.52 29 22.8 29 15.76C29 8.72 23.18 3 16.01 3ZM16.01 26.33C14.31 26.33 12.65 25.89 11.19 25.07L10.81 24.86L6.66 25.92L7.37 21.88L7.12 21.48C5.87 19.78 5.22 17.81 5.22 15.76C5.22 9.93 10.06 5.19 16.01 5.19C21.95 5.19 26.78 9.93 26.78 15.76C26.78 21.59 21.95 26.33 16.01 26.33Z" />
+
             <path d="M21.84 18.74C21.52 18.58 19.95 17.82 19.65 17.72C19.35 17.61 19.13 17.56 18.91 17.88C18.69 18.2 18.06 18.9 17.87 19.11C17.68 19.32 17.49 19.35 17.17 19.19C16.85 19.03 15.82 18.7 14.59 17.62C13.64 16.77 12.99 15.73 12.8 15.41C12.61 15.09 12.78 14.92 12.94 14.77C13.08 14.63 13.26 14.39 13.42 14.2C13.58 14.01 13.63 13.88 13.74 13.67C13.85 13.46 13.79 13.27 13.71 13.11C13.63 12.95 12.97 11.39 12.7 10.76C12.43 10.13 12.16 10.22 11.96 10.21H11.33C11.11 10.21 10.75 10.29 10.45 10.61C10.15 10.93 9.3 11.7 9.3 13.27C9.3 14.84 10.47 16.36 10.63 16.57C10.79 16.78 12.94 20.05 16.23 21.42C17.01 21.75 17.62 21.95 18.1 22.1C18.89 22.35 19.61 22.31 20.18 22.23C20.81 22.14 22.16 21.43 22.43 20.66C22.7 19.89 22.7 19.23 22.62 19.09C22.54 18.95 22.16 18.9 21.84 18.74Z" />
+
         </svg>
     </a>
 
@@ -219,6 +330,7 @@
         const publicDrawer = document.getElementById("publicDrawer");
         const menuOverlay = document.getElementById("menuOverlay");
 
+        // Abre y cierra el menú lateral de la interfaz pública.
         function abrirMenuPublico() {
             publicDrawer.classList.add("active");
             menuOverlay.classList.add("active");
@@ -239,4 +351,5 @@
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

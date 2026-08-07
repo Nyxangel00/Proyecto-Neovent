@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Neovent.Models
 {
+    // Representa a los usuarios registrados en el sistema.
     public class Usuario
     {
         [Key]
@@ -26,6 +27,7 @@ namespace Neovent.Models
 
         public DateTime FechaRegistro { get; set; }
 
+        // Relación con el rol asignado al usuario.
         [ForeignKey("IdRol")]
         public Rol? Rol { get; set; }
     }

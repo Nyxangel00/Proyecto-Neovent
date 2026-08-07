@@ -3,13 +3,12 @@
     var ultimasReservas = ViewBag.UltimasReservas as List<Neovent.Models.Reserva>;
 }
 
+@* Panel principal para Administrador y Encargado. *@
 <div class="admin-dashboard">
 
     <section class="admin-welcome">
-
         <div>
             <span class="admin-label">Panel administrativo</span>
-
             <h1>Dashboard Neovent</h1>
 
             <p>
@@ -18,12 +17,14 @@
             </p>
         </div>
 
-        <a asp-controller="Reservas" asp-action="Index" class="admin-main-button">
+        <a asp-controller="Reservas"
+           asp-action="Index"
+           class="admin-main-button">
             Ver reservas
         </a>
-
     </section>
 
+    @* Resumen general del sistema. *@
     <section class="admin-stats">
 
         <div class="admin-stat-card stat-blue">
@@ -73,7 +74,6 @@
     <section class="admin-grid">
 
         <div class="admin-panel">
-
             <div class="admin-panel-header">
                 <div>
                     <span>Gestión rápida</span>
@@ -83,7 +83,9 @@
 
             <div class="admin-actions-list">
 
-                <a asp-controller="Espacios" asp-action="Create" class="admin-action-item">
+                <a asp-controller="Espacios"
+                   asp-action="Create"
+                   class="admin-action-item">
                     <div class="action-number">01</div>
 
                     <div>
@@ -92,7 +94,9 @@
                     </div>
                 </a>
 
-                <a asp-controller="Eventos" asp-action="Create" class="admin-action-item">
+                <a asp-controller="Eventos"
+                   asp-action="Create"
+                   class="admin-action-item">
                     <div class="action-number">02</div>
 
                     <div>
@@ -101,21 +105,24 @@
                     </div>
                 </a>
 
-                <a asp-controller="Reservas" asp-action="Index" class="admin-action-item">
+                <a asp-controller="Reservas"
+                   asp-action="Index"
+                   class="admin-action-item">
                     <div class="action-number">03</div>
 
                     <div>
                         <strong>Revisar reservas</strong>
-                        <p>Confirmar, cancelar o finalizar solicitudes realizadas por los usuarios.</p>
+                        <p>
+                            Confirmar, cancelar o finalizar solicitudes realizadas por los usuarios.
+                        </p>
                     </div>
                 </a>
 
             </div>
-
         </div>
 
+        @* Estado actual de las reservas. *@
         <div class="admin-panel admin-info-panel">
-
             <div class="admin-panel-header">
                 <div>
                     <span>Estado de reservas</span>
@@ -127,34 +134,47 @@
 
                 <div class="info-row">
                     <div class="status-dot pending"></div>
+
                     <div>
-                        <strong>Reservas pendientes: @ViewBag.ReservasPendientes</strong>
-                        <p>Solicitudes que todavía necesitan revisión del administrador.</p>
+                        <strong>
+                            Reservas pendientes: @ViewBag.ReservasPendientes
+                        </strong>
+                        <p>
+                            Solicitudes que todavía necesitan revisión del administrador.
+                        </p>
                     </div>
                 </div>
 
                 <div class="info-row">
                     <div class="status-dot active"></div>
+
                     <div>
-                        <strong>Reservas confirmadas: @ViewBag.ReservasConfirmadas</strong>
-                        <p>Reservas aprobadas que ya ocupan un espacio en el horario indicado.</p>
+                        <strong>
+                            Reservas confirmadas: @ViewBag.ReservasConfirmadas
+                        </strong>
+                        <p>
+                            Reservas aprobadas que ya ocupan un espacio en el horario indicado.
+                        </p>
                     </div>
                 </div>
 
                 <div class="info-row">
                     <div class="info-dot"></div>
+
                     <div>
                         <strong>Control administrativo</strong>
-                        <p>Desde el módulo de reservas se puede cambiar el estado de cada solicitud.</p>
+                        <p>
+                            Desde el módulo de reservas se puede cambiar el estado de cada solicitud.
+                        </p>
                     </div>
                 </div>
 
             </div>
-
         </div>
 
     </section>
 
+    @* Muestra las últimas reservas registradas en el sistema. *@
     <section class="admin-panel">
 
         <div class="admin-panel-header">
@@ -213,7 +233,10 @@
                                         <svg viewBox="0 0 24 24">
                                             <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
                                         </svg>
-                                        <span>@reserva.HoraInicio - @reserva.HoraFin</span>
+
+                                        <span>
+                                            @reserva.HoraInicio - @reserva.HoraFin
+                                        </span>
                                     </div>
                                 </td>
 
@@ -269,7 +292,8 @@
             <div class="empty-reservations-box">
                 <h3>No hay reservas recientes</h3>
                 <p>
-                    Cuando los usuarios realicen solicitudes, las últimas reservas aparecerán en esta sección.
+                    Cuando los usuarios realicen solicitudes,
+                    las últimas reservas aparecerán en esta sección.
                 </p>
             </div>
         }

@@ -4,12 +4,14 @@
     ViewData["Title"] = "Editar Evento";
 }
 
+@* Formulario para actualizar la información de un evento. *@
 <div class="form-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Eventos tecnológicos</span>
             <h1>Editar evento</h1>
+
             <p>
                 Actualiza la información del evento seleccionado, como fecha, horario,
                 cupo, espacio asignado o estado.
@@ -36,85 +38,110 @@
                     <label asp-for="NombreEvento" class="form-label">
                         Nombre del evento
                     </label>
+
                     <input asp-for="NombreEvento"
                            class="form-control"
                            placeholder="Ejemplo: Taller de Programación C#" />
-                    <span asp-validation-for="NombreEvento" class="text-danger"></span>
+
+                    <span asp-validation-for="NombreEvento"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="IdEspacio" class="form-label">
                         Espacio asignado
                     </label>
+
                     <select asp-for="IdEspacio"
                             class="form-control"
                             asp-items="ViewBag.IdEspacio">
                     </select>
-                    <span asp-validation-for="IdEspacio" class="text-danger"></span>
+
+                    <span asp-validation-for="IdEspacio"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="Fecha" class="form-label">
                         Fecha del evento
                     </label>
+
                     <input asp-for="Fecha"
                            class="form-control"
                            type="date" />
-                    <span asp-validation-for="Fecha" class="text-danger"></span>
+
+                    <span asp-validation-for="Fecha"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="CupoMaximo" class="form-label">
                         Cupo máximo
                     </label>
+
                     <input asp-for="CupoMaximo"
                            class="form-control"
                            placeholder="Cantidad máxima de participantes" />
-                    <span asp-validation-for="CupoMaximo" class="text-danger"></span>
+
+                    <span asp-validation-for="CupoMaximo"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="HoraInicio" class="form-label">
                         Hora de inicio
                     </label>
+
                     <input asp-for="HoraInicio"
                            class="form-control"
                            type="time" />
-                    <span asp-validation-for="HoraInicio" class="text-danger"></span>
+
+                    <span asp-validation-for="HoraInicio"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="HoraFin" class="form-label">
                         Hora de finalización
                     </label>
+
                     <input asp-for="HoraFin"
                            class="form-control"
                            type="time" />
-                    <span asp-validation-for="HoraFin" class="text-danger"></span>
+
+                    <span asp-validation-for="HoraFin"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
                     <label asp-for="IdEstadoEvento" class="form-label">
                         Estado del evento
                     </label>
-                    <select asp-for="IdEstadoEvento" class="form-control">
+
+                    <select asp-for="IdEstadoEvento"
+                            class="form-control">
                         <option value="1">Programado</option>
                         <option value="2">Activo</option>
                         <option value="3">Finalizado</option>
                         <option value="4">Cancelado</option>
                     </select>
-                    <span asp-validation-for="IdEstadoEvento" class="text-danger"></span>
+
+                    <span asp-validation-for="IdEstadoEvento"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field full">
                     <label asp-for="Descripcion" class="form-label">
                         Descripción
                     </label>
+
                     <textarea asp-for="Descripcion"
                               class="form-control"
                               rows="4"
                               placeholder="Describe brevemente el evento"></textarea>
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+
+                    <span asp-validation-for="Descripcion"
+                          class="text-danger"></span>
                 </div>
 
             </div>
@@ -124,7 +151,8 @@
                     Guardar cambios
                 </button>
 
-                <a asp-action="Index" class="form-secondary-button">
+                <a asp-action="Index"
+                   class="form-secondary-button">
                     Volver a la lista
                 </a>
             </div>

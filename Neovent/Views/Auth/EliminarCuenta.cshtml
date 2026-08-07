@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Eliminar cuenta";
+}
+
+@* Confirmación antes de eliminar la cuenta del cliente. *@
+<div class="delete-account-page">
+    <div class="delete-account-card">
+
+        <div class="delete-account-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 21C6.45 21 5.98 20.8 5.59 20.41C5.2 20.02 5 19.55 5 19V6H4V4H9V3H15V4H20V6H19V19C19 19.55 18.8 20.02 18.41 20.41C18.02 20.8 17.55 21 17 21H7ZM17 6H7V19H17V6ZM9 17H11V8H9V17ZM13 17H15V8H13V17Z" />
+            </svg>
+        </div>
+
+        <span class="delete-account-label">
+            CUENTA DE USUARIO
+        </span>
+
+        <h1>Eliminar mi cuenta</h1>
+
+        <p>
+            Estás a punto de eliminar tu cuenta de Neovent.
+            Después de confirmar, no podrás volver a iniciar sesión con esta cuenta.
+        </p>
+
+        <div class="delete-account-warning">
+            <strong>Esta acción no se puede deshacer.</strong>
+
+            <span>
+                Tus reservas históricas se conservarán en el sistema,
+                pero tus datos personales serán eliminados.
+            </span>
+        </div>
+
+        <div class="delete-account-user">
+            <span>Cuenta</span>
+            <strong>@ViewBag.NombreUsuario</strong>
+        </div>
+
+        <div class="delete-account-actions">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="delete-account-cancel">
+                Cancelar
+            </a>
+
+            <form asp-controller="Auth"
+                  asp-action="ConfirmarEliminarCuenta"
+                  method="post">
+                <button type="submit"
+                        class="delete-account-confirm">
+                    Eliminar mi cuenta
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>

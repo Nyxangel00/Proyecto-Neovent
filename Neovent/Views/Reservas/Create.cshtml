@@ -4,15 +4,17 @@
     ViewData["Title"] = "Nueva Reserva";
 }
 
+@* Formulario para solicitar una nueva reserva. *@
 <div class="form-page">
 
     <section class="form-header">
         <div>
             <span class="module-label">Reservas</span>
             <h1>Nueva reserva</h1>
+
             <p>
-                Solicita una reserva seleccionando el espacio tecnológico, la fecha y el horario.
-                La solicitud quedará registrada como pendiente.
+                Solicita una reserva seleccionando el espacio tecnológico,
+                la fecha y el horario. La solicitud quedará registrada como pendiente.
             </p>
         </div>
     </section>
@@ -24,62 +26,83 @@
             <p>Completa los datos necesarios para enviar tu solicitud de reserva.</p>
         </div>
 
-        <form asp-action="Create" method="post">
+        <form asp-action="Create"
+              method="post">
 
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
 
             <div class="form-grid">
 
                 <div class="form-field full">
-                    <label asp-for="IdEspacio" class="form-label">
+                    <label asp-for="IdEspacio"
+                           class="form-label">
                         Espacio a reservar
                     </label>
+
                     <select asp-for="IdEspacio"
                             class="form-control"
                             asp-items="ViewBag.IdEspacio">
                         <option value="">Seleccione un espacio</option>
                     </select>
-                    <span asp-validation-for="IdEspacio" class="text-danger"></span>
+
+                    <span asp-validation-for="IdEspacio"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
-                    <label asp-for="FechaReserva" class="form-label">
+                    <label asp-for="FechaReserva"
+                           class="form-label">
                         Fecha de la reserva
                     </label>
+
                     <input asp-for="FechaReserva"
                            class="form-control"
                            type="date" />
-                    <span asp-validation-for="FechaReserva" class="text-danger"></span>
+
+                    <span asp-validation-for="FechaReserva"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
-                    <label asp-for="HoraInicio" class="form-label">
+                    <label asp-for="HoraInicio"
+                           class="form-label">
                         Hora de inicio
                     </label>
+
                     <input asp-for="HoraInicio"
                            class="form-control"
                            type="time" />
-                    <span asp-validation-for="HoraInicio" class="text-danger"></span>
+
+                    <span asp-validation-for="HoraInicio"
+                          class="text-danger"></span>
                 </div>
 
                 <div class="form-field">
-                    <label asp-for="HoraFin" class="form-label">
+                    <label asp-for="HoraFin"
+                           class="form-label">
                         Hora de finalización
                     </label>
+
                     <input asp-for="HoraFin"
                            class="form-control"
                            type="time" />
-                    <span asp-validation-for="HoraFin" class="text-danger"></span>
+
+                    <span asp-validation-for="HoraFin"
+                          class="text-danger"></span>
                 </div>
 
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="module-main-button">
+                <button type="submit"
+                        class="module-main-button">
                     Enviar solicitud
                 </button>
 
-                <a asp-controller="Home" asp-action="Index" class="form-secondary-button">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="form-secondary-button">
                     Volver al inicio
                 </a>
             </div>

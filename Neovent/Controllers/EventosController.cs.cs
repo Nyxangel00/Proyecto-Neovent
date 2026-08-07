@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Neovent.Data;
-using Neovent.Models;
 using Neovent.Filters;
+using Neovent.Models;
 
 namespace Neovent.Controllers
 {
@@ -20,16 +18,16 @@ namespace Neovent.Controllers
             _context = context;
         }
 
-        // GET: Eventos
-        // Esta parte queda pública para que cualquier usuario pueda ver los eventos.
+        // Muestra la lista de eventos junto con el espacio asignado.
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Eventos.Include(e => e.Espacio);
+            var applicationDbContext = _context.Eventos
+                .Include(e => e.Espacio);
+
             return View(await applicationDbContext.ToListAsync());
         }
 
-        // GET: Eventos/Details/5
-        // Esta parte también queda pública para que el cliente pueda ver detalles del evento.
+        // Muestra la información detallada de un evento.
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -39,7 +37,7 @@ namespace Neovent.Controllers
 
             var evento = await _context.Eventos
                 .Include(e => e.Espacio)
-                .FirstOrDefaultAsync(m => m.IdEvento == id);
+                .FirstOrDefaultAsync(e => e.IdEvento == id);
 
             if (evento == null)
             {
@@ -49,35 +47,45 @@ namespace Neovent.Controllers
             return View(evento);
         }
 
-        // GET: Eventos/Create
-        // Solo Administrador y Encargado pueden crear eventos.
+        // Muestra el formulario para crear un evento.
         [AutorizarRol(1, 2)]
         public IActionResult Create()
         {
-            ViewData["IdEspacio"] = new SelectList(_context.Espacios, "IdEspacio", "NombreEspacio");
+            ViewData["IdEspacio"] = new SelectList(
+                _context.Espacios,
+                "IdEspacio",
+                "NombreEspacio"
+            );
+
             return View();
         }
 
-        // POST: Eventos/Create
-        // Solo Administrador y Encargado pueden guardar nuevos eventos.
+        // Guarda un nuevo evento en la base de datos.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
-        public async Task<IActionResult> Create([Bind("IdEvento,NombreEvento,Descripcion,Fecha,HoraInicio,HoraFin,CupoMaximo,IdEspacio,IdEstadoEvento")] Evento evento)
+        public async Task<IActionResult> Create(
+            [Bind("IdEvento,NombreEvento,Descripcion,Fecha,HoraInicio,HoraFin,CupoMaximo,IdEspacio,IdEstadoEvento")] Evento evento)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(evento);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["IdEspacio"] = new SelectList(_context.Espacios, "IdEspacio", "NombreEspacio", evento.IdEspacio);
+            ViewData["IdEspacio"] = new SelectList(
+                _context.Espacios,
+                "IdEspacio",
+                "NombreEspacio",
+                evento.IdEspacio
+            );
+
             return View(evento);
         }
 
-        // GET: Eventos/Edit/5
-        // Solo Administrador y Encargado pueden entrar a editar.
+        // Muestra el formulario para editar un evento.
         [AutorizarRol(1, 2)]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -93,16 +101,23 @@ namespace Neovent.Controllers
                 return NotFound();
             }
 
-            ViewData["IdEspacio"] = new SelectList(_context.Espacios, "IdEspacio", "NombreEspacio", evento.IdEspacio);
+            ViewData["IdEspacio"] = new SelectList(
+                _context.Espacios,
+                "IdEspacio",
+                "NombreEspacio",
+                evento.IdEspacio
+            );
+
             return View(evento);
         }
 
-        // POST: Eventos/Edit/5
-        // Solo Administrador y Encargado pueden guardar cambios.
+        // Guarda los cambios realizados en un evento.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
-        public async Task<IActionResult> Edit(int id, [Bind("IdEvento,NombreEvento,Descripcion,Fecha,HoraInicio,HoraFin,CupoMaximo,IdEspacio,IdEstadoEvento")] Evento evento)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("IdEvento,NombreEvento,Descripcion,Fecha,HoraInicio,HoraFin,CupoMaximo,IdEspacio,IdEstadoEvento")] Evento evento)
         {
             if (id != evento.IdEvento)
             {
@@ -122,21 +137,24 @@ namespace Neovent.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+
+                    throw;
                 }
 
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["IdEspacio"] = new SelectList(_context.Espacios, "IdEspacio", "NombreEspacio", evento.IdEspacio);
+            ViewData["IdEspacio"] = new SelectList(
+                _context.Espacios,
+                "IdEspacio",
+                "NombreEspacio",
+                evento.IdEspacio
+            );
+
             return View(evento);
         }
 
-        // GET: Eventos/Delete/5
-        // Solo Administrador y Encargado pueden entrar a eliminar.
+        // Muestra la confirmación antes de eliminar un evento.
         [AutorizarRol(1, 2)]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -147,7 +165,7 @@ namespace Neovent.Controllers
 
             var evento = await _context.Eventos
                 .Include(e => e.Espacio)
-                .FirstOrDefaultAsync(m => m.IdEvento == id);
+                .FirstOrDefaultAsync(e => e.IdEvento == id);
 
             if (evento == null)
             {
@@ -157,8 +175,7 @@ namespace Neovent.Controllers
             return View(evento);
         }
 
-        // POST: Eventos/Delete/5
-        // Solo Administrador y Encargado pueden confirmar eliminación.
+        // Elimina el evento seleccionado.
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
@@ -172,9 +189,11 @@ namespace Neovent.Controllers
             }
 
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 
+        // Comprueba si el evento existe en la base de datos.
         private bool EventoExists(int id)
         {
             return _context.Eventos.Any(e => e.IdEvento == id);

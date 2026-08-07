@@ -3,11 +3,20 @@
 @{
     ViewData["Title"] = "Mis Reservas";
 
-    var reservasPendientes = Model.Where(r => r.IdEstadoReserva == 1).ToList();
-    var reservasConfirmadas = Model.Where(r => r.IdEstadoReserva == 2).ToList();
-    var historialReservas = Model.Where(r => r.IdEstadoReserva == 3 || r.IdEstadoReserva == 4).ToList();
+    var reservasPendientes = Model
+        .Where(r => r.IdEstadoReserva == 1)
+        .ToList();
+
+    var reservasConfirmadas = Model
+        .Where(r => r.IdEstadoReserva == 2)
+        .ToList();
+
+    var historialReservas = Model
+        .Where(r => r.IdEstadoReserva == 3 || r.IdEstadoReserva == 4)
+        .ToList();
 }
 
+@* Mensajes generados por las acciones realizadas sobre las reservas. *@
 @if (TempData["MensajeMisReservas"] != null)
 {
     <div class="home-success-message">
@@ -22,24 +31,29 @@
         <div>
             <span class="module-label">Panel del cliente</span>
             <h1>Mis reservas</h1>
+
             <p>
-                Consulta tus solicitudes de reserva, revisa su estado actual y administra tu historial
-                de actividades dentro de Neovent.
+                Consulta tus solicitudes de reserva, revisa su estado actual
+                y administra tu historial de actividades dentro de Neovent.
             </p>
         </div>
     </section>
 
+    @* Mensaje mostrado cuando el cliente todavía no tiene reservas. *@
     @if (!Model.Any())
     {
         <section class="spaces-card">
             <div class="empty-reservations-box">
                 <h3>No tienes reservas registradas</h3>
+
                 <p>
-                    Aún no has enviado ninguna solicitud. Puedes crear una nueva reserva seleccionando
-                    el espacio, la fecha y el horario que necesitas.
+                    Aún no has enviado ninguna solicitud. Puedes crear una nueva reserva
+                    seleccionando el espacio, la fecha y el horario que necesitas.
                 </p>
 
-                <a asp-controller="Reservas" asp-action="Create" class="module-main-button">
+                <a asp-controller="Reservas"
+                   asp-action="Create"
+                   class="module-main-button">
                     Solicitar reserva
                 </a>
             </div>
@@ -47,6 +61,7 @@
     }
     else
     {
+        @* Resumen de reservas según su estado. *@
         <section class="client-resume-grid">
 
             <div class="client-resume-card pending">
@@ -69,6 +84,7 @@
 
         </section>
 
+        @* Reservas que todavía están pendientes de revisión. *@
         <section class="spaces-card">
 
             <div class="spaces-toolbar">
@@ -81,10 +97,13 @@
             @if (reservasPendientes.Any())
             {
                 <div class="client-reservation-cards">
+
                     @foreach (var item in reservasPendientes)
                     {
                         <div class="client-reservation-card">
+
                             <div class="client-reservation-top">
+
                                 <div class="space-name-cell">
                                     <div class="space-type-icon">
                                         <svg viewBox="0 0 24 24">
@@ -102,9 +121,11 @@
                                     <span></span>
                                     Pendiente
                                 </span>
+
                             </div>
 
                             <div class="client-reservation-info">
+
                                 <div>
                                     <span>Fecha</span>
                                     <strong>@item.FechaReserva.ToShortDateString()</strong>
@@ -119,11 +140,13 @@
                                     <span>Solicitud</span>
                                     <strong>@item.FechaCreacion.ToShortDateString()</strong>
                                 </div>
+
                             </div>
 
                             <div class="client-reservation-footer">
                                 <p>
-                                    Esta solicitud todavía no ha sido confirmada. Puedes cancelarla si ya no necesitas el espacio.
+                                    Esta solicitud todavía no ha sido confirmada.
+                                    Puedes cancelarla si ya no necesitas el espacio.
                                 </p>
 
                                 <form asp-controller="Reservas"
@@ -134,13 +157,16 @@
 
                                     @Html.AntiForgeryToken()
 
-                                    <button type="submit" class="cancel-reservation-button">
+                                    <button type="submit"
+                                            class="cancel-reservation-button">
                                         Cancelar reserva
                                     </button>
                                 </form>
                             </div>
+
                         </div>
                     }
+
                 </div>
             }
             else
@@ -153,22 +179,29 @@
 
         </section>
 
+        @* Reservas que ya fueron aprobadas por administración. *@
         <section class="spaces-card">
 
             <div class="spaces-toolbar">
                 <div class="toolbar-title">
                     <h3>Reservas confirmadas</h3>
-                    <p>Reservas aprobadas y listas para utilizarse según la fecha y horario indicado.</p>
+                    <p>
+                        Reservas aprobadas y listas para utilizarse
+                        según la fecha y horario indicado.
+                    </p>
                 </div>
             </div>
 
             @if (reservasConfirmadas.Any())
             {
                 <div class="client-reservation-cards">
+
                     @foreach (var item in reservasConfirmadas)
                     {
                         <div class="client-reservation-card confirmed-card">
+
                             <div class="client-reservation-top">
+
                                 <div class="space-name-cell">
                                     <div class="space-type-icon">
                                         <svg viewBox="0 0 24 24">
@@ -186,9 +219,11 @@
                                     <span></span>
                                     Confirmada
                                 </span>
+
                             </div>
 
                             <div class="client-reservation-info">
+
                                 <div>
                                     <span>Fecha</span>
                                     <strong>@item.FechaReserva.ToShortDateString()</strong>
@@ -203,11 +238,13 @@
                                     <span>Solicitud</span>
                                     <strong>@item.FechaCreacion.ToShortDateString()</strong>
                                 </div>
+
                             </div>
 
                             <div class="client-reservation-footer">
                                 <p>
-                                    Esta reserva fue confirmada por administración. Si ya no puedes asistir, puedes cancelarla.
+                                    Esta reserva fue confirmada por administración.
+                                    Si ya no puedes asistir, puedes cancelarla.
                                 </p>
 
                                 <form asp-controller="Reservas"
@@ -218,13 +255,16 @@
 
                                     @Html.AntiForgeryToken()
 
-                                    <button type="submit" class="cancel-reservation-button">
+                                    <button type="submit"
+                                            class="cancel-reservation-button">
                                         Cancelar reserva
                                     </button>
                                 </form>
                             </div>
+
                         </div>
                     }
+
                 </div>
             }
             else
@@ -237,16 +277,24 @@
 
         </section>
 
+        @* Historial de reservas canceladas o finalizadas. *@
         <section class="spaces-card">
 
             <div class="spaces-toolbar">
+
                 <div class="toolbar-title">
                     <h3>Historial de reservas</h3>
-                    <p>Reservas canceladas o finalizadas que puedes eliminar de tu vista personal.</p>
+                    <p>
+                        Reservas canceladas o finalizadas
+                        que puedes eliminar de tu vista personal.
+                    </p>
                 </div>
 
                 <div class="reservation-header-actions">
-                    <a asp-controller="Reservas" asp-action="Create" class="module-main-button">
+
+                    <a asp-controller="Reservas"
+                       asp-action="Create"
+                       class="module-main-button">
                         Nueva reserva
                     </a>
 
@@ -259,18 +307,22 @@
 
                             @Html.AntiForgeryToken()
 
-                            <button type="submit" class="clear-history-button">
+                            <button type="submit"
+                                    class="clear-history-button">
                                 Limpiar historial
                             </button>
                         </form>
                     }
+
                 </div>
             </div>
 
             @if (historialReservas.Any())
             {
                 <div class="table-responsive">
+
                     <table class="spaces-table">
+
                         <thead>
                             <tr>
                                 <th>Espacio</th>
@@ -286,8 +338,10 @@
                             @foreach (var item in historialReservas)
                             {
                                 <tr>
+
                                     <td>
                                         <div class="space-name-cell">
+
                                             <div class="space-type-icon">
                                                 <svg viewBox="0 0 24 24">
                                                     <path d="M4 5H20V15H4V5ZM7 18H17V20H7V18ZM10 15H14V18H10V15Z" />
@@ -298,6 +352,7 @@
                                                 <strong>@item.Espacio?.NombreEspacio</strong>
                                                 <span>Espacio reservado</span>
                                             </div>
+
                                         </div>
                                     </td>
 
@@ -312,7 +367,10 @@
                                             <svg viewBox="0 0 24 24">
                                                 <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 13H17V11H13V6H11V13H13Z" />
                                             </svg>
-                                            <span>@item.HoraInicio - @item.HoraFin</span>
+
+                                            <span>
+                                                @item.HoraInicio - @item.HoraFin
+                                            </span>
                                         </div>
                                     </td>
 
@@ -348,17 +406,23 @@
 
                                             @Html.AntiForgeryToken()
 
-                                            <button type="submit" class="hide-reservation-button" title="Eliminar del historial">
+                                            <button type="submit"
+                                                    class="hide-reservation-button"
+                                                    title="Eliminar del historial">
+
                                                 <svg viewBox="0 0 24 24">
                                                     <path d="M6 19C6 20.1 6.9 21 8 21H16C17.1 21 18 20.1 18 19V7H6V19ZM8 9H16V19H8V9ZM15.5 4L14.5 3H9.5L8.5 4H5V6H19V4H15.5Z" />
                                                 </svg>
+
                                                 Eliminar
                                             </button>
                                         </form>
                                     </td>
+
                                 </tr>
                             }
                         </tbody>
+
                     </table>
                 </div>
             }

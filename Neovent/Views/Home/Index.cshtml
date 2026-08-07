@@ -3,6 +3,7 @@
     ViewData["Title"] = "Inicio";
 }
 
+@* Mensaje mostrado después de registrar una reserva. *@
 @if (TempData["MensajeReserva"] != null)
 {
     <div class="home-success-message">
@@ -11,42 +12,49 @@
     </div>
 }
 
+@* Presentación principal de Neovent. *@
 <section class="clean-home-hero">
-
     <div class="clean-hero-content">
 
-        <span class="clean-label">Neovent · Hub tecnológico en San Carlos</span>
+        <span class="clean-label">
+            Neovent · Hub tecnológico en San Carlos
+        </span>
 
         <h1>
             Reserva espacios tecnológicos para tus actividades y eventos.
         </h1>
 
         <p>
-            Consulta espacios disponibles, revisa eventos programados y solicita reservas desde
-            una plataforma sencilla, ordenada y pensada para actividades tecnológicas.
+            Consulta espacios disponibles, revisa eventos programados y solicita reservas
+            desde una plataforma sencilla, ordenada y pensada para actividades tecnológicas.
         </p>
 
         <div class="clean-hero-actions">
-            <a asp-controller="Espacios" asp-action="Index" class="clean-btn clean-btn-main">
+            <a asp-controller="Espacios"
+               asp-action="Index"
+               class="clean-btn clean-btn-main">
                 Ver espacios
             </a>
 
-            <a asp-controller="Reservas" asp-action="Create" class="clean-btn clean-btn-outline">
+            <a asp-controller="Reservas"
+               asp-action="Create"
+               class="clean-btn clean-btn-outline">
                 Solicitar reserva
             </a>
         </div>
 
     </div>
-
 </section>
 
+@* Resumen de los módulos principales del sistema. *@
 <section class="clean-summary-section">
 
     <div class="clean-summary-card">
         <span>01</span>
         <h3>Espacios</h3>
         <p>
-            Salas y áreas preparadas para reuniones, talleres, capacitaciones y trabajo colaborativo.
+            Salas y áreas preparadas para reuniones, talleres,
+            capacitaciones y trabajo colaborativo.
         </p>
     </div>
 
@@ -54,7 +62,8 @@
         <span>02</span>
         <h3>Eventos</h3>
         <p>
-            Actividades programadas como charlas, torneos, cursos y experiencias digitales.
+            Actividades programadas como charlas, torneos,
+            cursos y experiencias digitales.
         </p>
     </div>
 
@@ -68,6 +77,7 @@
 
 </section>
 
+@* Información general, proceso de reserva y ubicación. *@
 <section class="home-flow-section">
 
     <div class="home-about-center">
@@ -155,6 +165,7 @@
 
 </section>
 
+@* Opción de contacto para consultas antes de realizar una reserva. *@
 <section class="clean-final-section">
 
     <div>
@@ -165,8 +176,8 @@
         </h2>
 
         <p>
-            Escríbenos por WhatsApp para consultar disponibilidad, precios, horarios y requisitos
-            para confirmar una reserva en Neovent.
+            Escríbenos por WhatsApp para consultar disponibilidad, precios,
+            horarios y requisitos para confirmar una reserva en Neovent.
         </p>
     </div>
 
