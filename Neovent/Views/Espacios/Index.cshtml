@@ -11,6 +11,14 @@
 @* Lista de espacios y opciones disponibles según el rol del usuario. *@
 <div class="spaces-page">
 
+    @if (TempData["MensajeEspacios"] != null)
+    {
+        <div class="home-success-message">
+            <strong>Información del espacio</strong>
+            <span>@TempData["MensajeEspacios"]</span>
+        </div>
+    }
+
     <section class="spaces-header">
         <div>
             <span class="module-label">Administración</span>
@@ -264,7 +272,8 @@
                 ) {
                     fila.style.display = "";
                 }
-                else {
+                else
+                {
                     fila.style.display = "none";
                 }
             });

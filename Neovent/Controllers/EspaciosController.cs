@@ -56,7 +56,7 @@ namespace Neovent.Controllers
             return View();
         }
 
-        // Guarda un nuevo espacio y su imagen, si fue seleccionada.
+        // Guarda un nuevo espacio.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
@@ -180,7 +180,7 @@ namespace Neovent.Controllers
             return View(espacio);
         }
 
-        // Elimina el espacio seleccionado.
+        // Elimina el espacio si no tiene eventos o reservas asociados.
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [AutorizarRol(1, 2)]
@@ -188,12 +188,30 @@ namespace Neovent.Controllers
         {
             var espacio = await _context.Espacios.FindAsync(id);
 
-            if (espacio != null)
+            if (espacio == null)
             {
-                _context.Espacios.Remove(espacio);
+                return NotFound();
             }
 
+            var tieneEventos = await _context.Eventos
+                .AnyAsync(e => e.IdEspacio == id);
+
+            var tieneReservas = await _context.Reservas
+                .AnyAsync(r => r.IdEspacio == id);
+
+            if (tieneEventos || tieneReservas)
+            {
+                TempData["MensajeEspacios"] =
+                    "No se puede eliminar este espacio porque tiene eventos o reservas asociados.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            _context.Espacios.Remove(espacio);
             await _context.SaveChangesAsync();
+
+            TempData["MensajeEspacios"] =
+                "El espacio fue eliminado correctamente.";
 
             return RedirectToAction(nameof(Index));
         }
